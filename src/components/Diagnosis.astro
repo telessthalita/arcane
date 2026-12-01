@@ -1,0 +1,82 @@
+---
+// Barras de "diagnóstico (não oficial)". O valor é dado (0 a 100), não largura fixa.
+interface Props {
+  bars: { label: string; value: number; color: string }[];
+}
+const { bars } = Astro.props;
+---
+
+<div class="diagnosis">
+  <p class="t-label-sm title">DIAGNÓSTICO (NÃO OFICIAL)</p>
+  <ul>
+    {
+      bars.map((b) => (
+        <li>
+          <span class="label">{b.label}</span>
+          <span
+            class="track"
+            role="meter"
+            aria-label={b.label}
+            aria-valuenow={b.value}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            style={`--v:${b.value / 100};--c:${b.color}`}
+          >
+            <span class="fill" />
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .diagnosis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    width: 100%;
+    max-width: 456px;
+  }
+  .title { color: var(--color-text-muted); }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  .label {
+    font: 700 14px/16px var(--font-body);
+    letter-spacing: 0.12em;
+  }
+  .track {
+    position: relative;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--color-ink-700);
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--v) * 100%);
+    min-width: 10px;
+    border-radius: 5px;
+    background: var(--c);
+    box-shadow: 0 0 8px var(--c);
+    transform-origin: left;
+    animation: grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+  @keyframes grow {
+    from { scale: 0 1; }
+  }
+</style>

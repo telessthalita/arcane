@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import Diagnosis from './Diagnosis.astro';
+import { bg } from '../lib/images';
+import vi from '../assets/chars/vi.png';
+import halftoneImg from '../assets/tex/halftone.jpg';
+
+const halftone = await bg(halftoneImg, 1600, 'jpeg');
+const stickers = [
+  { label: 'Leal', color: 'var(--color-pink-500)', tilt: '2deg' },
+  { label: 'Teimosa', color: 'var(--color-lime-500)', tilt: '-3deg' },
+  { label: 'Protetora', color: 'var(--color-cyan-500)', tilt: '3deg' },
+  { label: 'Direta', color: 'var(--color-pink-500)', tilt: '-2deg' },
+];
+---
+
+<section class="spot" data-theme="vi" aria-labelledby="vi-name" style={`--halftone:url(${halftone})`}>
+  <img class="sunburst" src="/img/svg/sunburst.svg" alt="" aria-hidden="true" />
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="halftone" aria-hidden="true"></div>
+  <img class="glow" src="/img/svg/glow-vi.svg" alt="" aria-hidden="true" />
+  <span class="x x--1" aria-hidden="true">X</span>
+  <span class="x x--2" aria-hidden="true">X</span>
+
+  <div class="portrait" data-parallax="0.08">
+    <Image src={vi} alt="" widths={[480, 800, 1280]} sizes="(max-width: 900px) 90vw, 40vw" />
+  </div>
+
+  <div class="content">
+    <h2 class="name" id="vi-name" data-reveal>VI</h2>
+    <div class="inner" data-reveal>
+      <p class="t-label eyebrow">CAMPEÃ · ZAUN → PILTOVER</p>
+      <p class="t-lead">Punhos primeiro, perguntas depois.</p>
+      <p class="t-body-lg">
+        Irmã mais velha de Powder, aprendeu cedo que proteger alguém custa caro. Dura, leal e teimosa, ela troca as ruas
+        de Zaun por Piltover para recuperar a única família que lhe restou.
+      </p>
+      <ul class="stickers" aria-label="Traços">
+        {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
+      </ul>
+      <Diagnosis
+        bars={[
+          { label: 'Força', value: 95, color: 'var(--color-pink-500)' },
+          { label: 'Lealdade', value: 100, color: 'var(--color-cyan-500)' },
+          { label: 'Paciência', value: 30, color: 'var(--color-lime-500)' },
+        ]}
+      />
+      <a class="btn btn--primary" href="#personagem-vi">Conhecer a Vi</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .spot {
+    position: relative;
+    min-height: 940px;
+    overflow: hidden;
+    background: var(--color-pink-950);
+    isolation: isolate;
+  }
+  .sunburst {
+    position: absolute;
+    left: -35%;
+    top: -42%;
+    width: 106%;
+    max-width: none;
+    animation: rotate 120s linear infinite;
+  }
+  @keyframes rotate { to { rotate: 360deg; } }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgb(5 6 15 / 0) 35%, rgb(5 6 15 / 0.85) 100%);
+  }
+  .halftone {
+    position: absolute;
+    inset: 0;
+    background: var(--halftone) center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.3;
+  }
+  .glow { position: absolute; left: 1.9%; top: 1%; width: 54%; max-width: none; }
+  .portrait {
+    position: absolute;
+    left: 7.5%;
+    bottom: 0;
+    width: 40%;
+    max-width: 640px;
+    aspect-ratio: 4 / 5;
+  }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .x {
+    position: absolute;
+    font: 400 200px/1 var(--font-graffiti);
+    color: var(--color-lime-500);
+    text-shadow: 0 0 18px var(--color-lime-500);
+    pointer-events: none;
+  }
+  .x--1 { left: 5%; top: 4%; rotate: 10deg; }
+  .x--2 { left: 86%; top: 63%; rotate: -12deg; }
+  .content {
+    position: relative;
+    z-index: 2;
+    margin-left: 51.25%;
+    width: min(680px, 43%);
+    padding-block: 64px 48px;
+  }
+  .name {
+    font: 900 clamp(200px, 22.5vw, 360px) / 1 var(--font-display);
+    color: var(--theme-accent);
+    text-shadow: 0 0 30px var(--theme-accent);
+    margin-bottom: 16px;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  .eyebrow { color: var(--color-pink-300); }
+  .stickers { list-style: none; margin: 0; }
+
+  @media (max-width: 900px) {
+    .spot { min-height: 0; display: flex; flex-direction: column; }
+    .content { margin: 0; width: 100%; padding: 64px var(--gutter) 0; }
+    .name { font-size: clamp(140px, 40vw, 220px); }
+    .portrait { position: relative; left: auto; width: 86%; margin: 24px auto 0; }
+    .glow { left: -10%; top: 50%; width: 120%; }
+    .x { font-size: 120px; }
+    .x--1 { left: 64%; top: 2%; }
+    .x--2 { left: 4%; top: auto; bottom: 6%; }
+    .sunburst { left: -60%; top: 30%; width: 220%; }
+  }
+</style>

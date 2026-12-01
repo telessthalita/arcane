@@ -1,0 +1,25 @@
+# Deploy no Render como Static Site (plano gratuito).
+# No painel: New > Blueprint > escolher o repositório. O Render lê este arquivo.
+services:
+  - type: web
+    name: arcane
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+    headers:
+      # Arquivos gerados pelo Astro têm hash no nome: podem ficar em cache para sempre
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /img/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

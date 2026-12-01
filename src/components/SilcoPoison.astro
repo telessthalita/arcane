@@ -1,0 +1,244 @@
+---
+// Cena do veneno: frasco aberto despejando Shimmer. Só CSS + um script mínimo de escala:
+// não precisa de React aqui, então não manda framework nenhum para o navegador.
+import { Image } from 'astro:assets';
+import { bg } from '../lib/images';
+import vial from '../assets/misc/vial.png';
+import silco from '../assets/chars/silco.png';
+import smokeImg from '../assets/tex/smoke.png';
+import brickImg from '../assets/tex/brick.jpg';
+
+const smoke = await bg(smokeImg, 1700);
+const brick = await bg(brickImg, 1600, 'jpeg');
+const stickers = [
+  { label: 'Viciante', color: 'var(--color-lime-500)', tilt: '3deg' },
+  { label: 'Criado por Singed', color: 'var(--color-pink-500)', tilt: '-2deg' },
+  { label: 'Distribuído por Silco', color: 'var(--color-lime-500)', tilt: '2deg' },
+];
+---
+
+<section class="poison" data-theme="silco" aria-labelledby="poison-title" style={`--smoke:url(${smoke});--brick:url(${brick})`}>
+  <div class="poison__screen" data-stage="1600" aria-hidden="true">
+    <div class="stage">
+      <div class="smoke"></div>
+      <div class="brick"></div>
+      <img class="abs" src="/img/silco/glow.svg" alt="" style="left:630px;top:-40px;width:1080px" />
+      <div class="floor"></div>
+      <div class="floor-line"></div>
+      <img class="abs puddle" src="/img/silco/puddle.svg" alt="" style="left:723px;top:639px;width:488px" />
+      <img class="abs ripple ripple--1" src="/img/silco/ripple1.svg" alt="" style="left:727px;top:664px;width:480px" />
+      <img class="abs ripple ripple--2" src="/img/silco/ripple2.svg" alt="" style="left:667px;top:648px;width:600px" />
+      <img class="abs" src="/img/silco/stream.svg" alt="" style="left:927px;top:441px;width:120px;height:291px" />
+      <img class="abs stream-core" src="/img/silco/stream-core.svg" alt="" style="left:927px;top:463px;width:120px;height:247px" />
+      {
+        Array.from({ length: 12 }, (_, i) => (
+          <img class="abs bead" src="/img/silco/bead.svg" alt="" style={`left:969px;top:461px;width:44px;animation-delay:${-i * 0.1}s`} />
+        ))
+      }
+      <img class="abs splash" src="/img/silco/splash1.svg" alt="" style="left:894px;top:677px;width:26px" />
+      <img class="abs splash" src="/img/silco/splash2.svg" alt="" style="left:929px;top:656px;width:23px;animation-delay:-.3s" />
+      <img class="abs splash" src="/img/silco/splash3.svg" alt="" style="left:972px;top:643px;width:26px;animation-delay:-.6s" />
+      <img class="abs splash" src="/img/silco/splash2.svg" alt="" style="left:1008px;top:666px;width:23px;animation-delay:-.15s" />
+      <img class="abs splash" src="/img/silco/splash3.svg" alt="" style="left:1042px;top:655px;width:26px;animation-delay:-.45s" />
+      <div class="vial">
+        <Image src={vial} alt="" widths={[420, 840]} sizes="30vw" />
+      </div>
+      <img class="abs" src="/img/silco/mouth-glow.svg" alt="" style="left:953px;top:467px;width:76px" />
+      <img class="abs vapor" src="/img/silco/vapor1.svg" alt="" style="left:751px;top:466px;width:218px" />
+      <img class="abs vapor" src="/img/silco/vapor2.svg" alt="" style="left:916px;top:414px;width:248px;animation-delay:-2s" />
+      <img class="abs vapor" src="/img/silco/vapor3.svg" alt="" style="left:806px;top:286px;width:268px;animation-delay:-4s" />
+      <img class="abs vapor" src="/img/silco/vapor4.svg" alt="" style="left:991px;top:266px;width:218px;animation-delay:-1s" />
+      <img class="abs vapor" src="/img/silco/vapor5.svg" alt="" style="left:726px;top:248px;width:188px;animation-delay:-3s" />
+    </div>
+  </div>
+
+  <div class="poison__content wrap">
+    <div class="inner" data-reveal>
+      <p class="t-label eyebrow">VENENO · SHIMMER</p>
+      <h2 class="title" id="poison-title">O VENENO DO SILCO</h2>
+      <p class="t-lead">Uma gota basta para mudar Zaun.</p>
+      <p class="t-body-lg">
+        O Shimmer é a droga roxa que Silco espalha pelas ruas de Zaun. Criada por Singed, promete força e velocidade e
+        cobra caro do corpo e da mente de quem usa. Cada frasco carrega o preço de uma cidade livre.
+      </p>
+      <ul class="stickers" aria-label="Sobre o Shimmer">
+        {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
+      </ul>
+      <a class="silco-tile" href="#personagem-silco">
+        <span class="frame"><Image src={silco} alt="" width={208} /></span>
+        <span class="name">Silco</span>
+      </a>
+      <p class="note">Sinal de alerta: não tente isso em casa.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // O palco foi desenhado em 1600 x 820. Ele precisa COBRIR a seção inteira (como
+  // background-size: cover): escala pelo maior dos dois lados, chão colado embaixo
+  // e frasco colado à direita. Assim o texto nunca "vaza" para fora da cena.
+  const W = 1600;
+  const H = 820;
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((screen) => {
+    const stage = screen.firstElementChild as HTMLElement;
+    new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      const s = Math.max(width / W, height / H);
+      const x = width - W * s; // alinha à direita
+      const y = height - H * s; // alinha embaixo
+      stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    }).observe(screen);
+  });
+</script>
+
+<style>
+  .poison {
+    position: relative;
+    min-height: 820px;
+    overflow: hidden;
+    background: var(--color-violet-950);
+    isolation: isolate;
+  }
+  .poison__screen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1600px;
+    height: 820px;
+    transform-origin: 0 0;
+    background: var(--theme-surface-deep);
+  }
+  .stage > * { position: absolute; }
+  .abs { max-width: none; }
+  .smoke {
+    inset: 0 -100px -50px 0;
+    background: var(--smoke) center / cover;
+    mix-blend-mode: screen;
+    opacity: 0.4;
+  }
+  .smoke::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--theme-accent);
+    mix-blend-mode: multiply;
+  }
+  .brick {
+    inset: 0;
+    background: var(--brick) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.18;
+  }
+  .floor { left: 0; top: 700px; width: 1600px; height: 120px; background: var(--color-bg-raised); opacity: 0.85; }
+  .floor-line { left: 0; top: 700px; width: 1600px; height: 3px; background: var(--theme-accent); box-shadow: 0 0 12px var(--theme-accent); }
+  .vial {
+    left: 905px;
+    top: 63px;
+    width: 589px;
+    height: 534px;
+    display: grid;
+    place-items: center;
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  /* Centro exato da caixa (como no Figma). Não usar grid: com a imagem maior que a caixa,
+     o grid encosta ela no topo e o gargalo sai de cima do fio de veneno. */
+  .vial :global(img) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 422px;
+    max-width: none;
+    height: 750px;
+    object-fit: cover;
+    rotate: -128deg;
+    filter: drop-shadow(0 0 28px var(--theme-accent));
+  }
+  .bead { animation: bead 1.2s linear infinite; opacity: 0; } /* Flow=0..3 do Figma: 4 passos de 300 ms */
+  .stream-core { animation: pulse 1.4s ease-in-out infinite; }
+  .ripple { animation: ripple 2.4s ease-out infinite; transform-origin: center; }
+  .ripple--2 { animation-delay: -1.2s; }
+  .puddle { animation: pulse 2.4s ease-in-out infinite; }
+  .splash { animation: splash 0.9s ease-out infinite; }
+  .vapor { animation: vapor 7s ease-in-out infinite; opacity: 0.8; }
+
+  @keyframes bob { 50% { translate: 0 -8px; } }
+  @keyframes bead {
+    0% { opacity: 0; translate: 0 0; scale: 1; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; translate: -24px 200px; scale: 0.6; }
+  }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+  @keyframes ripple {
+    from { scale: 0.7; opacity: 1; }
+    to { scale: 1.15; opacity: 0; }
+  }
+  @keyframes splash {
+    0% { translate: 0 0; opacity: 0; }
+    30% { opacity: 1; }
+    100% { translate: 0 -26px; opacity: 0; }
+  }
+  @keyframes vapor {
+    50% { translate: 10px -24px; opacity: 0.45; }
+  }
+
+  .poison__content {
+    position: relative;
+    z-index: 2;
+    padding-block: 120px 48px;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    max-width: 600px;
+  }
+  .eyebrow { color: var(--theme-accent-soft); }
+  .title {
+    font: 400 clamp(44px, 4.4vw, 64px) / 1.12 var(--font-graffiti);
+    color: var(--theme-accent);
+    text-shadow: 0 0 22px var(--theme-accent);
+  }
+  .stickers { list-style: none; margin: 0; }
+  .silco-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    width: 104px;
+    color: var(--color-text-muted);
+  }
+  .silco-tile .frame {
+    width: 104px;
+    height: 136px;
+    overflow: hidden;
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-full) var(--radius-full) var(--radius-sm) var(--radius-sm);
+    background: var(--color-bg-raised);
+    transition: border-color 0.25s;
+  }
+  .silco-tile .frame :global(img) {
+    width: 161%;
+    max-width: none;
+    margin: -4px 0 0 -31%;
+    opacity: 0.55;
+    transition: opacity 0.25s;
+  }
+  .silco-tile:hover .frame { border-color: var(--theme-accent); }
+  .silco-tile:hover .frame :global(img) { opacity: 1; }
+  .silco-tile .name { font: 700 12px/16px var(--font-body); letter-spacing: 0.16em; }
+  .note { font: 400 14px/24px var(--font-body); color: var(--color-text-muted); }
+
+  @media (max-width: 1100px) {
+    .poison { min-height: 0; display: flex; flex-direction: column; }
+    .poison__screen { position: relative; order: 2; width: 100%; aspect-ratio: 1600 / 820; }
+    .poison__content { padding-block: 96px 24px; }
+  }
+</style>

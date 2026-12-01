@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  description?: string;
+  id?: string;
+}
+const { eyebrow, heading, description, id } = Astro.props;
+---
+
+<header class="section-header" data-reveal>
+  <p class="t-label eyebrow">{eyebrow}</p>
+  <img src="/img/svg/divider-brass.svg" alt="" width="320" height="24" class="divider" />
+  <h2 class="t-h2" id={id}>{heading}</h2>
+  {description && <p class="t-body-lg desc">{description}</p>}
+</header>
+
+<style>
+  .section-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    max-width: 880px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .eyebrow {
+    color: var(--color-brand-brass-soft);
+  }
+  .divider {
+    width: min(320px, 70%);
+    height: auto;
+  }
+  .desc {
+    max-width: 720px;
+    white-space: pre-line;
+  }
+</style>

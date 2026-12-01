@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="568.725" height="655.305" viewBox="0 0 568.725 655.305" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ornament/Arch Frame">
+<path id="Arch/Outer" d="M38.3623 631.305V263.305C38.3623 127.305 146.362 49.3051 284.362 23.3051C422.362 49.3051 530.362 127.305 530.362 263.305V631.305" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Arch/Inner" d="M46.3623 623.305V265.305C46.3623 139.305 150.362 61.3051 284.362 33.3051C418.362 61.3051 522.362 139.305 522.362 265.305V623.305" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Whiplash/Left" d="M38.3623 575.305C-5.63767 575.305 -9.63767 515.305 20.3623 507.305C46.3623 501.305 50.3623 533.305 30.3623 539.305" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Whiplash/Right" d="M530.362 575.305C574.362 575.305 578.362 515.305 548.362 507.305C522.362 501.305 518.362 533.305 538.362 539.305" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Crest/Left" d="M284.362 23.3051C274.362 3.30514 256.362 -4.69486 240.362 5.30514" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Crest/Right" d="M284.362 23.3051C294.362 3.30514 312.362 -4.69486 328.362 5.30514" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Base/Line" d="M38.3623 631.305H144.362C174.362 631.305 184.362 643.305 214.362 643.305H354.362C384.362 643.305 394.362 631.305 424.362 631.305H530.362" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#FFB92E"/>
+<path id="Crest/Diamond" d="M284.362 1.30514L292.362 11.3051L284.362 21.3051L276.362 11.3051L284.362 1.30514Z" fill="#FFB92E" stroke="black"/>
+</g>
+</svg>

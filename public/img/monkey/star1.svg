@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Burst/Star 1" opacity="0" filter="url(#filter0_d_0_561)">
+<path d="M8 0L9.28582 4.89576L13.6569 2.34315L11.1042 6.71418L16 8L11.1042 9.28582L13.6569 13.6569L9.28582 11.1042L8 16L6.71418 11.1042L2.34315 13.6569L4.89576 9.28582L0 8L4.89576 6.71418L2.34315 2.34315L6.71418 4.89576L8 0Z" fill="#FF4DA6"/>
+</g>
+<defs>
+<filter id="filter0_d_0_561" x="inf" y="inf" width="-inf" height="-inf" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.301961 0 0 0 0 0.65098 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_561"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_561" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,209 @@
+---
+import { Image } from 'astro:assets';
+import { getWorlds } from '../lib/content';
+import SectionHeader from './SectionHeader.astro';
+import { bg } from '../lib/images';
+import piltover from '../assets/worlds/piltover.png';
+import zaun from '../assets/worlds/zaun.png';
+import noxus from '../assets/worlds/noxus.png';
+import paperImg from '../assets/tex/paper.jpg';
+import smokeImg from '../assets/tex/smoke.png';
+
+const worlds = await getWorlds();
+const images = { piltover, zaun, noxus };
+const paper = await bg(paperImg, 1600, 'jpeg');
+const fog = await bg(smokeImg, 900);
+---
+
+<section class="worlds" id="mundos" aria-labelledby="mundos-title" style={`--paper:url(${paper});--fog:url(${fog})`}>
+  <div class="worlds__bg" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <SectionHeader
+      id="mundos-title"
+      eyebrow="MUNDOS"
+      heading="Acima e abaixo da ponte"
+      description="Duas cidades coladas uma na outra e uma terceira batendo à porta. Luz, poder, fumaça e guerra: escolha por onde entrar."
+    />
+    <ul class="cards">
+      {
+        worlds.map((w, i) => (
+          <li class={`card card--${w.color}`} data-reveal data-reveal-delay={i * 0.12}>
+            <button class="card__media" type="button" aria-pressed="false" aria-label={`Entrar em ${w.name}`}>
+              <Image src={images[w.id]} alt="" widths={[480, 900]} sizes="(max-width: 900px) 92vw, 30vw" class="card__img" />
+              <img src={`/img/svg/portal-${w.id}.svg`} alt="" class="card__portal" width="360" height="360" />
+              <span class="card__fog" />
+              <span class="card__enter" aria-hidden="true">
+                <span class="t-h3">
+                  Entrando em
+                  <br />
+                  {w.name}
+                </span>
+                <span class="t-label-sm">CLIQUE PARA VOLTAR</span>
+              </span>
+            </button>
+            <div class="card__body">
+              <p class="t-label card__eyebrow">{w.eyebrow}</p>
+              <h3 class="t-h2">{w.name}</h3>
+              <p class="t-body">{w.description}</p>
+              <ul class="card__traits">
+                {w.traits.map((t) => (
+                  <li class="badge">{t}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Clique na imagem: "Entrando em ..." com névoa. Clique de novo: volta.
+  document.querySelectorAll<HTMLButtonElement>('.card__media').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  });
+</script>
+
+<style>
+  .worlds {
+    position: relative;
+    padding-block: var(--spacing-3xl) var(--spacing-4xl);
+    background: var(--color-ink-950);
+    overflow: hidden;
+  }
+  .worlds__bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .worlds__bg span:nth-child(1) { background: rgb(42 24 2 / 0.2); }
+  .worlds__bg span:nth-child(2) { background: rgb(21 7 41 / 0.2); }
+  .worlds__bg span:nth-child(3) { background: rgb(43 7 12 / 0.5); }
+  .worlds__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.15;
+  }
+  .wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-xl);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .card {
+    --c: var(--color-amber-500);
+    --c-soft: var(--color-amber-300);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1.5px solid var(--c);
+    border-radius: var(--radius-full) var(--radius-full) var(--radius-md) var(--radius-md);
+    background: var(--color-bg-raised);
+    transition: box-shadow 0.35s, border-width 0.2s;
+  }
+  .card--violet { --c: var(--color-violet-500); --c-soft: var(--color-violet-300); }
+  .card--red { --c: var(--color-red-500); --c-soft: var(--color-red-300); }
+  .card:hover {
+    box-shadow: 0 0 28px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  .card__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card:hover .card__img { scale: 1.06; }
+  .card__portal {
+    position: absolute;
+    left: 9.5%;
+    top: 9.8%;
+    width: 81%;
+    height: auto;
+    pointer-events: none;
+  }
+  .card__fog,
+  .card__enter {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .card__fog {
+    background:
+      radial-gradient(circle, transparent 0 55%, var(--color-ink-950) 100%),
+      var(--fog) center / cover;
+    background-blend-mode: normal, screen;
+  }
+  .card__enter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding-top: 15%;
+    text-align: center;
+    color: var(--color-text-primary);
+  }
+  .card__enter .t-label-sm { color: var(--color-text-secondary); }
+  .card__media[aria-pressed='true'] .card__fog,
+  .card__media[aria-pressed='true'] .card__enter { opacity: 1; }
+  .card__media[aria-pressed='true'] .card__img { scale: 1.18; filter: blur(2px) brightness(0.6); }
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: clamp(28px, 3vw, 48px);
+  }
+  .card__eyebrow { color: var(--c-soft); }
+  .card__traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--c-soft);
+  }
+  .card__traits .badge { border-color: var(--c); }
+
+  @media (max-width: 1100px) {
+    .cards { gap: var(--spacing-md); }
+  }
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(82vw, 380px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .card { scroll-snap-align: center; }
+  }
+</style>

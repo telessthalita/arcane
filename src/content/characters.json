@@ -1,0 +1,109 @@
+[
+  {
+    "id": "jinx",
+    "order": 1,
+    "name": "Jinx",
+    "city": "Zaun",
+    "role": "Atiradora · Caos",
+    "bio": "Powder, a caçula de Vi, cresce nas ruas de Zaun. Depois de uma perda que muda tudo, nasce Jinx: caos, explosivos e uma dor que ninguém consegue calar.",
+    "act": "ATO I · 01 / 07",
+    "inCast": false,
+    "champion": true
+  },
+  {
+    "id": "vi",
+    "order": 2,
+    "name": "Vi",
+    "city": "Zaun",
+    "role": "Lutadora · Irmã mais velha",
+    "bio": "Irmã mais velha de Powder, aprendeu a sobreviver com os punhos. Presa em Piltover, só pensa em reencontrar a irmã que deixou para trás.",
+    "act": "ATO I · 02 / 07",
+    "inCast": false,
+    "champion": true
+  },
+  {
+    "id": "caitlyn",
+    "order": 3,
+    "name": "Caitlyn",
+    "city": "Piltover",
+    "role": "Enforcer · Precisão",
+    "bio": "Enforcer de Piltover e filha da elite, ela desce ao subsolo para investigar o crime. Precisão, lei e uma curiosidade que não aceita fronteiras.",
+    "act": "ATO I · 03 / 07",
+    "tagline": "Justiça com mira certeira.",
+    "traits": [
+      "Precisa",
+      "Estrategista",
+      "Determinada"
+    ],
+    "inCast": true,
+    "champion": true
+  },
+  {
+    "id": "jayce",
+    "order": 4,
+    "name": "Jayce",
+    "city": "Piltover",
+    "role": "Inventor · Hextech",
+    "bio": "Inventor ambicioso que quer usar a hextech para mudar o mundo. Entre a ciência e a política, descobre o preço do progresso.",
+    "act": "ATO I · 04 / 07",
+    "tagline": "O futuro cabe numa invenção.",
+    "traits": [
+      "Inventor",
+      "Ambicioso",
+      "Idealista"
+    ],
+    "inCast": true,
+    "champion": true
+  },
+  {
+    "id": "viktor",
+    "order": 5,
+    "name": "Viktor",
+    "city": "Zaun e Piltover",
+    "role": "Cientista · Ciência para todos",
+    "bio": "Cientista de Zaun e assistente na Academia de Piltover. Sonha com uma ciência que sirva a todos e procura uma cura para si mesmo.",
+    "act": "ATO I · 05 / 07",
+    "tagline": "Uma cura para a cidade inteira.",
+    "traits": [
+      "Brilhante",
+      "Idealista",
+      "Frágil"
+    ],
+    "inCast": true,
+    "champion": true
+  },
+  {
+    "id": "silco",
+    "order": 6,
+    "name": "Silco",
+    "city": "Zaun",
+    "role": "Chefe do submundo · Shimmer",
+    "bio": "Domina o submundo de Zaun com uma promessa: uma cidade livre. Espalha o Shimmer pelas ruas, e seus métodos custam caro.",
+    "act": "ATO I · 06 / 07",
+    "tagline": "Zaun merece ser livre.",
+    "traits": [
+      "Calculista",
+      "Carismático",
+      "Obstinado"
+    ],
+    "inCast": true,
+    "champion": false
+  },
+  {
+    "id": "ekko",
+    "order": 7,
+    "name": "Ekko",
+    "city": "Zaun",
+    "role": "Inventor das ruas · Tempo",
+    "bio": "Inventor das ruas de Zaun e amigo de infância das irmãs. Brinca com o tempo e sonha em devolver a cidade ao seu povo.",
+    "act": "ATO I · 07 / 07",
+    "tagline": "O tempo é a melhor ferramenta.",
+    "traits": [
+      "Ágil",
+      "Inventivo",
+      "Leal"
+    ],
+    "inCast": true,
+    "champion": true
+  }
+]

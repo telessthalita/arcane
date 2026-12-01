@@ -1,0 +1,82 @@
+/*
+  Design tokens extraídos das variáveis do Figma (arquivo "sem nome", frame Screen/Home/Desktop).
+  Fonte da verdade: o Figma. Se mudar lá, atualize aqui.
+*/
+:root {
+  /* Cores base */
+  --color-ink-950: #05060f;
+  --color-ink-900: #0b0d1c;
+  --color-ink-700: #1e2240;
+  --color-bg-page: var(--color-ink-950);
+  --color-bg-raised: var(--color-ink-900);
+  --color-bg-elevated: var(--color-ink-700);
+
+  --color-text-primary: #fbf6ea;
+  --color-text-secondary: #d9ccae;
+  --color-text-muted: #a79f8a;
+  --color-border-default: rgb(251 246 234 / 0.24);
+  --color-border-strong: rgb(251 246 234 / 0.56);
+
+  --color-brand-brass: #c9a24b;
+  --color-brand-brass-soft: #e8cf8e;
+  --color-biatriz-pink: #ffbbd9;
+
+  --color-cyan-500: #2ed8ff;
+  --color-cyan-300: #9af0ff;
+  --color-pink-500: #ff4da6;
+  --color-pink-300: #ffa3d2;
+  --color-pink-950: #2a0617;
+  --color-lime-500: #e4ff1a;
+  --color-violet-500: #a66bff;
+  --color-violet-300: #d6b8ff;
+  --color-violet-950: #150729;
+  --color-amber-500: #ffb92e;
+  --color-amber-300: #ffe09a;
+  --color-amber-950: #2a1802;
+  --color-red-500: #e0313f;
+  --color-red-300: #ff8a94;
+  --color-red-950: #2b070c;
+  --color-blue-950: #0a1238;
+
+  /* Tema de personagem (padrão: Jinx). Cada seção pode sobrescrever. */
+  --theme-accent: #2ed8ff;
+  --theme-accent-soft: #9af0ff;
+  --theme-accent-secondary: #ff4da6;
+  --theme-surface-deep: #03182a;
+  --theme-on-accent: #03182a;
+
+  /* Espaçamentos */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+  --spacing-3xl: 80px;
+  --spacing-4xl: 128px;
+
+  /* Raios */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* Famílias */
+  --font-display: 'Cinzel Decorative', serif;
+  --font-editorial: 'Cormorant Garamond', serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-graffiti: 'Permanent Marker', cursive;
+
+  /* Padding lateral responsivo: 80px no desktop, 20px no celular */
+  --gutter: clamp(20px, 5vw, 80px);
+  --section-y: clamp(72px, 8vw, 128px);
+}
+
+/* Temas de personagem, usados com data-theme="jinx" etc. */
+[data-theme='jinx'] { --theme-accent: #2ed8ff; --theme-accent-soft: #9af0ff; --theme-accent-secondary: #ff4da6; --theme-surface-deep: #03182a; --theme-on-accent: #03182a; }
+[data-theme='vi'] { --theme-accent: #ff4da6; --theme-accent-soft: #ffa3d2; --theme-accent-secondary: #a66bff; --theme-surface-deep: #2a0617; --theme-on-accent: #2a0617; }
+[data-theme='caitlyn'] { --theme-accent: #5b8cff; --theme-accent-soft: #a8c2ff; --theme-accent-secondary: #ffb92e; --theme-surface-deep: #0a1238; --theme-on-accent: #0a1238; }
+[data-theme='jayce'] { --theme-accent: #ffb92e; --theme-accent-soft: #ffe09a; --theme-accent-secondary: #5b8cff; --theme-surface-deep: #2a1802; --theme-on-accent: #2a1802; }
+[data-theme='viktor'] { --theme-accent: #2ef0be; --theme-accent-soft: #a0ffe6; --theme-accent-secondary: #2ed8ff; --theme-surface-deep: #03231e; --theme-on-accent: #03231e; }
+[data-theme='silco'] { --theme-accent: #a66bff; --theme-accent-soft: #d6b8ff; --theme-accent-secondary: #2ef0be; --theme-surface-deep: #150729; --theme-on-accent: #150729; }
+[data-theme='ekko'] { --theme-accent: #ff6f2e; --theme-accent-soft: #ffc09a; --theme-accent-secondary: #ffb92e; --theme-surface-deep: #2a0d03; --theme-on-accent: #2a0d03; }

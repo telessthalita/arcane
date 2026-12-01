@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clap/Spark" opacity="0" filter="url(#filter0_d_0_537)">
+<path d="M10 0L11.7221 5.84254L17.0711 2.92893L14.1575 8.27792L20 10L14.1575 11.7221L17.0711 17.0711L11.7221 14.1575L10 20L8.27792 14.1575L2.92893 17.0711L5.84254 11.7221L0 10L5.84254 8.27792L2.92893 2.92893L8.27792 5.84254L10 0Z" fill="#FF4DA6"/>
+</g>
+<defs>
+<filter id="filter0_d_0_537" x="inf" y="inf" width="-inf" height="-inf" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.301961 0 0 0 0 0.65098 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_537"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_537" result="shape"/>
+</filter>
+</defs>
+</svg>

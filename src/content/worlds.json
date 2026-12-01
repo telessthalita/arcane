@@ -1,0 +1,41 @@
+[
+  {
+    "id": "piltover",
+    "order": 1,
+    "name": "Piltover",
+    "eyebrow": "A CIDADE DO PROGRESSO",
+    "description": "Torres de latão, arcos dourados e a promessa da hextech. Uma cidade que acredita que a ciência pode curar tudo, se alguém pagar por isso.",
+    "traits": [
+      "Hextech",
+      "Conselho",
+      "Academia"
+    ],
+    "color": "amber"
+  },
+  {
+    "id": "zaun",
+    "order": 2,
+    "name": "Zaun",
+    "eyebrow": "A CIDADE DE BAIXO",
+    "description": "Sob as pontes de Piltover, só fumaça, canos e neon. Um povo que aprendeu a inventar com o que sobra e a cobrar caro pelo que perdeu.",
+    "traits": [
+      "Shimmer",
+      "Becos",
+      "Firelights"
+    ],
+    "color": "violet"
+  },
+  {
+    "id": "noxus",
+    "order": 3,
+    "name": "Noxus",
+    "eyebrow": "O IMPÉRIO DA GUERRA",
+    "description": "Fortalezas de pedra negra e estandartes carmesim. Um império que mede o mundo em territórios e não aceita fronteiras.",
+    "traits": [
+      "Legião",
+      "Guerra",
+      "Império"
+    ],
+    "color": "red"
+  }
+]

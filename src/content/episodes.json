@@ -1,0 +1,11 @@
+[
+  { "id": "01", "act": 1, "title": "Welcome to the Playground", "summary": "Quatro jovens de Zaun cruzam para Piltover em um roubo que dá muito errado." },
+  { "id": "02", "act": 1, "title": "Some Mysteries Are Better Left Unsolved", "summary": "As consequências da noite chegam às ruas e testam a lealdade de quem restou." },
+  { "id": "03", "act": 1, "title": "The Base Violence Necessary for Change", "summary": "O preço da violência cobra seu valor de Vi, de Jinx e de Zaun inteira." },
+  { "id": "04", "act": 2, "title": "Happy Progress Day!", "summary": "Piltover celebra o progresso. Nas sombras, a tensão entre as duas cidades cresce." },
+  { "id": "05", "act": 2, "title": "Everybody Wants to Be My Enemy", "summary": "Alianças improváveis surgem enquanto cada lado descobre quem é o verdadeiro inimigo." },
+  { "id": "06", "act": 2, "title": "When These Walls Come Tumbling Down", "summary": "Segredos vêm à tona e as muralhas entre Piltover e Zaun começam a ruir." },
+  { "id": "07", "act": 3, "title": "The Boy Savior", "summary": "Uma figura inesperada muda o rumo da guerra silenciosa entre as cidades." },
+  { "id": "08", "act": 3, "title": "Oil and Water", "summary": "Ciência e poder se chocam, e ninguém sai da mesa de negociação intacto." },
+  { "id": "09", "act": 3, "title": "The Monster You Created", "summary": "O passado cobra tudo de uma vez, e o que nasce do caos nunca mais será o mesmo." }
+]

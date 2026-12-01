@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="175.002" height="160" viewBox="0 0 175.002 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Graffiti/Zigzag">
+<g id="Stroke/Path" filter="url(#filter0_dd_0_1132)">
+<path d="M17.5009 120L47.5009 40L77.5009 120L107.501 40L137.501 120L157.501 60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#2ED8FF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_1132" x="0" y="22.5" width="175.002" height="115.001" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.847059 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1132"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.847059 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_1132" result="effect2_dropShadow_0_1132"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_1132" result="shape"/>
+</filter>
+</defs>
+</svg>

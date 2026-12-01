@@ -1,0 +1,136 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { bg } from '../lib/images';
+import concreteImg from '../assets/tex/concrete.jpg';
+
+const concrete = await bg(concreteImg, 1600, 'jpeg');
+const chapters = [
+  {
+    numeral: 'I',
+    color: 'var(--color-cyan-500)',
+    title: 'Os órfãos de Zaun',
+    text: 'Depois da revolta fracassada de Vander contra Piltover, Vi e Powder crescem entre becos, dívidas e promessas. Um roubo na cidade de cima parece pequeno, mas termina em tragédia e separa as irmãs.',
+    icon: 'graffiti-cloud',
+  },
+  {
+    numeral: 'II',
+    color: 'var(--color-pink-500)',
+    title: 'Duas cidades, dois destinos',
+    text: 'Anos depois, Vi reencontra uma Zaun dominada por Silco e uma irmã que agora responde por Jinx. Em Piltover, Jayce e Viktor transformam a hextech em progresso, política e promessa de cura.',
+    icon: 'graffiti-bolt',
+  },
+  {
+    numeral: 'III',
+    color: 'var(--color-lime-500)',
+    title: 'O preço do progresso',
+    text: 'Caitlyn cruza a ponte atrás da verdade. Alianças se rompem, a ciência cobra caro, o Shimmer corre solto e as duas cidades chegam ao limite do que conseguem suportar.',
+    icon: 'graffiti-cross',
+  },
+];
+---
+
+<section class="story" id="serie" aria-labelledby="serie-title" style={`--concrete:url(${concrete})`}>
+  <div class="wrap">
+    <SectionHeader
+      id="serie-title"
+      eyebrow="A HISTÓRIA"
+      heading="Uma ponte, duas cidades, uma faísca"
+      description="Três atos de uma guerra que começou com uma criança, um cristal e uma explosão. Sem spoilers do final."
+    />
+    <ol class="chapters">
+      {
+        chapters.map((c) => (
+          <li class="chapter" style={`--c:${c.color}`} data-reveal>
+            <span class="numeral" aria-hidden="true">
+              {c.numeral}
+            </span>
+            <div class="content">
+              <p class="t-label act">ATO {c.numeral}</p>
+              <h3 class="t-h3">{c.title}</h3>
+              <p class="t-body-lg">{c.text}</p>
+            </div>
+            <img class="icon" src={`/img/svg/${c.icon}.svg`} alt="" width="160" height="160" />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story {
+    position: relative;
+    padding-block: var(--section-y);
+    background: var(--color-bg-page);
+  }
+  .story::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--concrete) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.2;
+  }
+  .wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3xl);
+  }
+  .chapters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chapter {
+    display: grid;
+    grid-template-columns: 240px 1fr 160px;
+    align-items: center;
+    gap: var(--spacing-2xl);
+  }
+  .numeral {
+    font: 400 160px/1 var(--font-graffiti);
+    color: var(--c);
+    text-align: center;
+    text-shadow: 0 0 22px var(--c);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 912px;
+  }
+  .act { color: var(--c); }
+  .icon {
+    width: 160px;
+    height: auto;
+    animation: flicker 6s infinite;
+  }
+  .chapter:nth-child(2) .icon { animation-delay: -2s; }
+  .chapter:nth-child(3) .icon { animation-delay: -4s; }
+  @keyframes flicker {
+    0%, 92%, 100% { opacity: 1; }
+    93% { opacity: 0.4; }
+    94% { opacity: 1; }
+    96% { opacity: 0.6; }
+  }
+
+  @media (max-width: 1100px) {
+    .chapter { grid-template-columns: 160px 1fr 110px; gap: var(--spacing-lg); }
+    .numeral { font-size: 120px; }
+    .icon { width: 110px; }
+  }
+  @media (max-width: 720px) {
+    .chapter {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: 'num icon' 'content content';
+      gap: var(--spacing-sm);
+    }
+    .numeral { grid-area: num; font-size: 96px; text-align: left; }
+    .icon { grid-area: icon; justify-self: end; width: 84px; }
+    .content { grid-area: content; }
+  }
+</style>

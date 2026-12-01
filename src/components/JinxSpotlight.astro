@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import Diagnosis from './Diagnosis.astro';
+import { bg } from '../lib/images';
+import jinx from '../assets/chars/jinx.png';
+import halftoneImg from '../assets/tex/halftone.jpg';
+
+const halftone = await bg(halftoneImg, 1600, 'jpeg');
+const stickers = [
+  { label: 'Explosiva', color: 'var(--color-lime-500)', tilt: '3deg' },
+  { label: 'Genial', color: 'var(--color-pink-500)', tilt: '-2deg' },
+  { label: 'Imprevisível', color: 'var(--color-cyan-500)', tilt: '2deg' },
+  { label: 'Leal a Silco', color: 'var(--color-lime-500)', tilt: '-3deg' },
+];
+---
+
+<section class="spot" aria-labelledby="jinx-name" style={`--halftone:url(${halftone})`}>
+  <div class="bands" aria-hidden="true">
+    <span class="b b--cyan-soft"></span><span class="b b--cyan"></span>
+    <span class="b b--pink-soft"></span><span class="b b--pink"></span>
+    <span class="b b--lime-soft"></span><span class="b b--lime"></span>
+  </div>
+  <div class="halftone" aria-hidden="true"></div>
+  <img class="gear" src="/img/svg/stencil-gear.svg" alt="" aria-hidden="true" data-parallax="0.2" />
+  <img class="gear-hole" src="/img/svg/stencil-gear-hole.svg" alt="" aria-hidden="true" data-parallax="0.2" />
+  <img class="glow" src="/img/svg/glow-jinx.svg" alt="" aria-hidden="true" />
+  <span class="x x--1" aria-hidden="true">X</span>
+  <span class="x x--2" aria-hidden="true">X</span>
+  <span class="x x--3" aria-hidden="true">X</span>
+
+  <div class="portrait" data-parallax="0.08">
+    <Image src={jinx} alt="" widths={[480, 800, 1280]} sizes="(max-width: 900px) 90vw, 40vw" />
+  </div>
+
+  <div class="content wrap">
+    <div class="inner" data-reveal>
+      <p class="t-label eyebrow">CAMPEÃ · ZAUN</p>
+      <h2 class="name" id="jinx-name">JINX</h2>
+      <p class="t-lead tagline">Caos com assinatura própria.</p>
+      <p class="t-body-lg">
+        Nascida Powder, cresceu na sombra da irmã mais velha. Depois de uma perda que mudou tudo, virou Jinx: criativa,
+        imprevisível e perigosa. Cada explosão é uma tentativa de ser vista.
+      </p>
+      <ul class="stickers" aria-label="Traços">
+        {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
+      </ul>
+      <Diagnosis
+        bars={[
+          { label: 'Caos', value: 100, color: 'var(--color-pink-500)' },
+          { label: 'Pontaria', value: 90, color: 'var(--color-cyan-500)' },
+          { label: 'Paciência', value: 5, color: 'var(--color-lime-500)' },
+        ]}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .spot {
+    position: relative;
+    min-height: 900px;
+    overflow: hidden;
+    background: var(--color-ink-950);
+    isolation: isolate;
+  }
+  .bands {
+    position: absolute;
+    inset: 0;
+  }
+  .b {
+    position: absolute;
+    top: -40%;
+    height: 180%;
+    rotate: 12deg;
+  }
+  .b--cyan-soft { left: 80%; width: 40%; background: var(--color-cyan-500); filter: blur(7px); opacity: 0.9; }
+  .b--cyan { left: 81%; width: 37.5%; background: var(--color-cyan-500); }
+  .b--pink-soft { left: 64.5%; width: 5.6%; background: var(--color-pink-500); filter: blur(7px); opacity: 0.9; }
+  .b--pink { left: 65.4%; width: 3.75%; background: var(--color-pink-500); }
+  .b--lime-soft { left: 67.6%; width: 16.25%; background: var(--color-lime-500); filter: blur(10px); opacity: 0.6; }
+  .b--lime { left: 69.5%; width: 12.5%; background: var(--color-lime-500); opacity: 0.95; }
+  .halftone {
+    position: absolute;
+    inset: 0;
+    background: var(--halftone) center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+  }
+  .gear { position: absolute; left: 73.75%; top: 13.3%; width: 35%; animation: spin 40s linear infinite; }
+  .gear-hole { position: absolute; left: 83.1%; top: 30%; width: 16.25%; }
+  @keyframes spin { to { rotate: 360deg; } }
+  .glow { position: absolute; left: 22%; top: -5%; width: 52%; max-width: none; }
+  .x {
+    position: absolute;
+    font: 400 200px/1 var(--font-graffiti);
+    color: var(--color-pink-500);
+    text-shadow: 0 0 18px var(--color-pink-500);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .x--1 { left: 33%; top: 4%; rotate: 12deg; }
+  .x--2 { left: 61%; top: -2%; rotate: -14deg; }
+  .x--3 { left: 44%; top: 58%; rotate: -8deg; color: var(--color-lime-500); text-shadow: 0 0 18px var(--color-lime-500); z-index: 1; }
+  .portrait {
+    position: absolute;
+    left: 35%;
+    bottom: 0;
+    width: 40%;
+    max-width: 640px;
+    aspect-ratio: 4 / 5;
+    z-index: 2;
+  }
+  .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .content {
+    position: relative;
+    z-index: 4;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    max-width: 520px;
+  }
+  .eyebrow { color: var(--color-cyan-300); }
+  .name {
+    font: 400 clamp(120px, 12.5vw, 200px) / 1 var(--font-graffiti);
+    color: var(--color-cyan-500);
+    text-shadow: 0 0 26px var(--color-cyan-500), 0 0 6px var(--color-cyan-500);
+  }
+  .tagline { color: var(--color-pink-300); }
+  .stickers { list-style: none; margin: 0; }
+
+  @media (max-width: 900px) {
+    .spot { min-height: 0; display: flex; flex-direction: column-reverse; }
+    .portrait { position: relative; left: auto; width: 86%; margin: -40px auto 0; }
+    .content { padding-top: 112px; padding-bottom: 0; }
+    .b--cyan-soft, .b--cyan { left: 70%; }
+    .b--pink-soft, .b--pink { left: 48%; }
+    .b--lime-soft, .b--lime { left: 54%; }
+    .gear { left: 60%; top: 58%; width: 70%; }
+    .gear-hole { display: none; }
+    .glow { left: 0; top: 50%; width: 100%; }
+    .x { font-size: 120px; }
+    .x--1 { left: 70%; top: 2%; }
+    .x--2 { display: none; }
+    .x--3 { left: 6%; top: auto; bottom: 8%; }
+  }
+</style>

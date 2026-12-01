@@ -1,0 +1,16 @@
+[
+  {
+    "id": "lado-a",
+    "side": "A",
+    "title": "Enemy",
+    "artist": "Imagine Dragons & JID",
+    "spotifyUri": "spotify:track:5UlnuulVAVmmesw4VzqHdG"
+  },
+  {
+    "id": "lado-b",
+    "side": "B",
+    "title": "The Line",
+    "artist": "Twenty One Pilots",
+    "spotifyUri": "spotify:track:52IZK2QdSxUf7O5gdwhail"
+  }
+]

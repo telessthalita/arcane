@@ -1,0 +1,232 @@
+---
+import { Image } from 'astro:assets';
+import { getEpisodes } from '../lib/content';
+import SectionHeader from './SectionHeader.astro';
+import { bg } from '../lib/images';
+import vialFloat from '../assets/misc/vial-float.png';
+import concreteImg from '../assets/tex/concrete.jpg';
+import halftoneImg from '../assets/tex/halftone.jpg';
+
+const episodes = await getEpisodes();
+const concrete = await bg(concreteImg, 1600, 'jpeg');
+const halftone = await bg(halftoneImg, 480, 'jpeg');
+const acts = [
+  { n: 1, label: 'ATO I', color: 'var(--color-cyan-500)' },
+  { n: 2, label: 'ATO II', color: 'var(--color-pink-500)' },
+  { n: 3, label: 'ATO III', color: 'var(--color-lime-500)' },
+];
+---
+
+<section class="episodes" id="episodios" aria-labelledby="episodios-title" style={`--concrete:url(${concrete});--halftone:url(${halftone})`}>
+  <div class="float" aria-hidden="true">
+    <img class="float__glow" src="/img/silco/glow-float.svg" alt="" />
+    <img class="float__vapor" src="/img/silco/fvapor1.svg" alt="" style="left:216px;top:16px;width:168px" />
+    <img class="float__vapor" src="/img/silco/fvapor2.svg" alt="" style="left:156px;top:-54px;width:188px;animation-delay:-1.5s" />
+    <img class="float__vapor" src="/img/silco/fvapor3.svg" alt="" style="left:231px;top:-104px;width:198px;animation-delay:-3s" />
+    <div class="float__vial"><Image src={vialFloat} alt="" widths={[420, 840]} sizes="25vw" /></div>
+  </div>
+
+  <div class="wrap">
+    <SectionHeader
+      id="episodios-title"
+      eyebrow="EPISÓDIOS"
+      heading="Nove capítulos, três atos"
+      description="Títulos originais da temporada 1. Passe o mouse para acender o card."
+    />
+    <div class="acts">
+      {
+        acts.map((act) => (
+          <section class="act" style={`--c:${act.color}`} aria-labelledby={`act-${act.n}`} id={`ato-${act.n}`}>
+            <header class="act__header" data-reveal>
+              <h3 class="t-marker-l" id={`act-${act.n}`}>
+                {act.label}
+              </h3>
+              <span class="act__line" />
+            </header>
+            <ul class="cards">
+              {episodes
+                .filter((e) => e.act === act.n)
+                .map((e, i) => (
+                  <li class="ep" data-reveal data-reveal-delay={i * 0.1}>
+                    <div class="ep__head">
+                      <span class="ep__num">{e.id}</span>
+                      <span class="t-label ep__act">{act.label}</span>
+                    </div>
+                    <h4 class="ep__title" lang="en">
+                      {e.title}
+                    </h4>
+                    <p class="ep__summary">{e.summary}</p>
+                    <img class="ep__star" src="/img/svg/graffiti-star-pink.svg" alt="" aria-hidden="true" />
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .episodes {
+    position: relative;
+    padding-block: var(--section-y);
+    background: var(--color-bg-raised);
+    overflow: hidden;
+  }
+  .episodes::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--concrete) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.2;
+  }
+  .wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3xl);
+  }
+
+  /* Frasco flutuante do canto */
+  .float {
+    position: absolute;
+    left: 80.5%;
+    top: 16px;
+    width: 480px;
+    height: 640px;
+    pointer-events: none;
+    z-index: 1;
+    animation: float 3.2s ease-in-out infinite;
+  }
+  .float > * { position: absolute; max-width: none; }
+  .float__glow { left: -30px; top: 30px; width: 540px; }
+  .float__vapor { animation: vapor 6s ease-in-out infinite; }
+  .float__vial {
+    left: -27px;
+    top: 25px;
+    width: 534px;
+    height: 589px;
+    display: grid;
+    place-items: center;
+  }
+  .float__vial :global(img) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 422px;
+    max-width: none;
+    height: 750px;
+    object-fit: cover;
+    rotate: -38deg;
+    filter: drop-shadow(0 0 28px #a66bff);
+  }
+  @keyframes float { 50% { translate: 0 -16px; rotate: 2deg; } }
+  @keyframes vapor { 50% { translate: 8px -20px; opacity: 0.5; } }
+
+  .acts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+  }
+  .act {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  .act__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    color: var(--c);
+  }
+  .act__header h3 { white-space: nowrap; }
+  .act__line {
+    flex: 1;
+    height: 2px;
+    background: var(--c);
+    box-shadow: 0 0 8px var(--c);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ep {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    overflow: hidden;
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+    background: var(--color-bg-raised);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .ep::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 52%;
+    height: 160px;
+    background: var(--halftone) center / cover;
+    mix-blend-mode: screen;
+    opacity: 0.1;
+    transition: opacity 0.3s;
+  }
+  .ep__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ep__num {
+    font: 700 72px/80px var(--font-display);
+    color: var(--color-brand-brass);
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+  .ep__act { color: var(--color-text-muted); }
+  .ep__title {
+    position: relative;
+    min-height: 80px;
+    font: 500 clamp(26px, 2.2vw, 32px) / 1.25 var(--font-editorial);
+  }
+  .ep__summary {
+    position: relative;
+    min-height: 48px;
+    color: var(--color-text-secondary);
+  }
+  .ep__star {
+    position: absolute;
+    right: -72px;
+    bottom: -40px;
+    width: 160px;
+    opacity: 0;
+    rotate: -30deg;
+    transition: opacity 0.3s, rotate 0.5s;
+  }
+  .ep:hover {
+    border-color: var(--color-pink-500);
+    box-shadow: 0 0 22px rgb(255 77 166 / 0.45);
+  }
+  .ep:hover::before { opacity: 0.3; }
+  .ep:hover .ep__num { color: var(--color-pink-500); text-shadow: 0 0 18px var(--color-pink-500); }
+  .ep:hover .ep__star { opacity: 1; rotate: 0deg; }
+
+  @media (max-width: 1100px) {
+    .float { left: auto; right: -260px; scale: 0.7; transform-origin: top right; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .float { display: none; }
+    .cards { grid-template-columns: 1fr; }
+    .ep__title, .ep__summary { min-height: 0; }
+  }
+</style>

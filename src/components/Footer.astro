@@ -1,0 +1,320 @@
+---
+import { Image } from 'astro:assets';
+import { getCharacters } from '../lib/content';
+import wordmark from '../assets/misc/wordmark.png';
+import brickImg from '../assets/tex/brick.jpg';
+import { bg } from '../lib/images';
+import { LINKS } from '../lib/links';
+
+const characters = (await getCharacters());
+const brick = await bg(brickImg, 1600, 'jpeg');
+const drips = [
+  { left: '2%', h: 118 },
+  { left: '18%', h: 216 },
+  { left: '32.5%', h: 67 },
+  { left: '50%', h: 45 },
+  { left: '64.3%', h: 26 },
+  { left: '82.5%', h: 80 },
+  { left: '91.7%', h: 45 },
+];
+---
+
+<footer class="footer" data-theme="vi" style={`--brick:url(${brick})`}>
+  <div class="tape" aria-hidden="true">
+    <div class="run">
+      {
+        Array.from({ length: 12 }, () => (
+          <>
+            <span>JINX WAS HERE!</span>
+            <img src="/img/svg/star-sparkle-dark.svg" alt="" width="20" height="20" />
+          </>
+        ))
+      }
+    </div>
+  </div>
+  {drips.map((d) => <span class="drip" style={`left:${d.left};--h:${d.h}px`} aria-hidden="true" />)}
+  <img class="sparkle" src="/img/svg/star-sparkle-cyan.svg" alt="" style="left:93.7%;top:130px" aria-hidden="true" />
+  <img class="sparkle" src="/img/svg/star-sparkle-cyan.svg" alt="" style="left:3.7%;top:180px" aria-hidden="true" />
+
+  <div class="body wrap">
+    <div class="brand">
+      <button class="wordmark" type="button" aria-label="Arcane (repintar o grafite)" data-spray>
+        <Image src={wordmark} alt="Arcane" widths={[600, 1200]} sizes="(max-width: 700px) 90vw, 600px" />
+        <span class="nozzle" aria-hidden="true"></span>
+      </button>
+      <p class="t-lead tagline">Duas cidades. Uma faísca.</p>
+    </div>
+
+    <hr />
+
+    <div class="columns">
+      <div class="about">
+        <p class="t-label head">SOBRE ESTE PROJETO</p>
+        <p class="t-body muted">Conceito de site de fã para as temporadas de Arcane. Projeto sem vínculo oficial.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">Assistir na Netflix</a>
+          <a class="btn btn--secondary" href={LINKS.league} target="_blank" rel="noopener">Jogar League of Legends</a>
+        </div>
+      </div>
+      <nav class="links" aria-label="Rodapé">
+        <div>
+          <p class="t-label head">SÉRIE</p>
+          <ul>
+            <li><a href="#topo">Sinopse</a></li>
+            <li><a href="#serie">A história</a></li>
+            <li><a href="#mundos">Mundos</a></li>
+            <li><a href="#jogo">O jogo</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">PERSONAGENS</p>
+          <ul>
+            {characters.map((c) => <li><a href={`#personagem-${c.id}`}>{c.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">EPISÓDIOS</p>
+          <ul>
+            <li><a href="#ato-1">Ato I</a></li>
+            <li><a href="#ato-2">Ato II</a></li>
+            <li><a href="#ato-3">Ato III</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">ASSISTIR</p>
+          <ul>
+            <li><a href={LINKS.netflix} target="_blank" rel="noopener">Netflix</a></li>
+          </ul>
+          <p class="t-label head head--gap">JOGAR</p>
+          <ul>
+            <li><a href={LINKS.league} target="_blank" rel="noopener">League of Legends</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <hr />
+
+    <div class="bottom">
+      <p class="legal">
+        Arcane e League of Legends são marcas da Riot Games. Série produzida pela Fortiche e distribuída pela Netflix.
+        Imagens e textos deste site são um conceito de fã, sem fins comerciais.
+      </p>
+      <p class="credit">
+        Desenvolvido por
+        <img src="/img/svg/logo-biatriz.svg" alt="biatriz" width="100" height="24" />
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // O grafite "ARCANE" é pintado da esquerda para a direita quando o rodapé aparece.
+  // Clicar repinta. Com movimento reduzido, mostra pronto.
+  const btn = document.querySelector<HTMLElement>('[data-spray]');
+  if (btn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const paint = () => {
+      btn.classList.remove('is-painting');
+      void btn.offsetWidth; // reinicia a animação
+      btn.classList.add('is-painting');
+    };
+    btn.classList.add('is-hidden');
+    new IntersectionObserver(
+      ([e], io) => {
+        if (!e.isIntersecting) return;
+        btn.classList.remove('is-hidden');
+        paint();
+        io.disconnect();
+      },
+      { threshold: 0.5 },
+    ).observe(btn);
+    btn.addEventListener('click', paint);
+  }
+</script>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink-950);
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--brick) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .tape {
+    position: relative;
+    display: flex;
+    height: 56px;
+    overflow: hidden;
+    background: var(--color-lime-500);
+    box-shadow: 0 0 16px var(--color-lime-500);
+  }
+  .run {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-lg);
+    animation: marquee 40s linear infinite;
+  }
+  .run span {
+    font: 400 clamp(24px, 2vw, 32px) / 1.25 var(--font-graffiti);
+    color: var(--color-ink-950);
+    white-space: nowrap;
+  }
+  @keyframes marquee { to { translate: -50% 0; } }
+  .drip {
+    position: absolute;
+    top: 48px;
+    width: 8px;
+    height: var(--h);
+    border-radius: 4px;
+    background: var(--color-lime-500);
+    box-shadow: 0 0 10px var(--color-lime-500);
+    transform-origin: top;
+    animation: drip 3s ease-in both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes drip { from { scale: 1 0.1; } }
+  .sparkle { position: absolute; width: 64px; max-width: none; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: 0.4; scale: 0.8; } }
+
+  .body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    padding-block: var(--spacing-3xl);
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding-top: 80px;
+  }
+  .wordmark {
+    position: relative;
+    width: min(600px, 90vw);
+    aspect-ratio: 2 / 1;
+  }
+  .wordmark :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .wordmark.is-hidden :global(img) { clip-path: inset(0 100% 0 0); }
+
+  /* Wordmark/Spray do Figma: 6 letras, cada uma com 100 ms de espera + 400 ms ease-out,
+     com o brilho do bico do spray andando na frente da tinta. */
+  .wordmark.is-painting :global(img) { animation: spray 3s both; }
+  .nozzle {
+    position: absolute;
+    top: 30%;
+    left: 6%;
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 12%, var(--color-pink-300) 30%, rgb(255 77 166 / 0) 70%);
+    filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wordmark.is-painting .nozzle { animation: nozzle 3s both; }
+
+  @keyframes spray {
+    0%, 3.333% { clip-path: inset(0 94% 0 0); animation-timing-function: ease-out; }
+    16.667%, 20% { clip-path: inset(0 79% 0 0); animation-timing-function: ease-out; }
+    33.333%, 36.667% { clip-path: inset(0 64% 0 0); animation-timing-function: ease-out; }
+    50%, 53.333% { clip-path: inset(0 49% 0 0); animation-timing-function: ease-out; }
+    66.667%, 70% { clip-path: inset(0 34% 0 0); animation-timing-function: ease-out; }
+    83.333%, 86.667% { clip-path: inset(0 19% 0 0); animation-timing-function: ease-out; }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes nozzle {
+    0% { left: 6%; opacity: 0; }
+    3.333% { left: 6%; opacity: 1; animation-timing-function: ease-out; }
+    16.667%, 20% { left: 21%; opacity: 1; animation-timing-function: ease-out; }
+    33.333%, 36.667% { left: 36%; animation-timing-function: ease-out; }
+    50%, 53.333% { left: 51%; animation-timing-function: ease-out; }
+    66.667%, 70% { left: 66%; animation-timing-function: ease-out; }
+    83.333%, 86.667% { left: 81%; opacity: 1; animation-timing-function: ease-out; }
+    97% { left: 96%; opacity: 1; }
+    100% { left: 96%; opacity: 0; }
+  }
+  .tagline { color: var(--color-brand-brass-soft); }
+  hr {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--color-border-default);
+  }
+  .columns {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-2xl);
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 440px;
+  }
+  .head { color: var(--color-lime-500); }
+  .head--gap { margin-top: var(--spacing-sm); }
+  .muted { color: var(--color-text-muted); }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  .actions .btn { min-width: 305px; }
+  .links {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
+    width: min(865px, 60%);
+  }
+  .links > div { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+  .links ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a { color: var(--color-text-secondary); transition: color 0.2s; }
+  .links a:hover { color: var(--color-lime-500); }
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+  }
+  .legal { max-width: 760px; font: 400 14px/24px var(--font-body); color: var(--color-text-muted); }
+  .credit {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font: 400 14px/24px var(--font-body);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1100px) {
+    .columns { flex-direction: column; }
+    .links { width: 100%; }
+  }
+  @media (max-width: 720px) {
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl) var(--spacing-lg); }
+    .actions, .actions .btn { width: 100%; min-width: 0; }
+    .bottom { flex-direction: column; align-items: flex-start; }
+    .brand { padding-top: 120px; }
+  }
+</style>
