@@ -55,6 +55,7 @@ const tracks = defineCollection({
     side: z.enum(['A', 'B']),
     title: z.string(),
     artist: z.string(),
+    album: z.string(),
     spotifyUri: z
       .string()
       .regex(/^(spotify:track:[A-Za-z0-9]{22})?$/, 'Use o formato spotify:track:ID'),

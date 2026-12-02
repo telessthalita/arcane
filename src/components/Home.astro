@@ -1,7 +1,8 @@
 ---
 // A página inteira, num idioma. As rotas /, /en/ e /es/ só escolhem o idioma e renderizam isto.
 // As seções estáticas viram HTML puro; só as "ilhas" (client:*) mandam JS.
-import { getCharacters, getTracks } from '../lib/content';
+import { getCharacters, getTracks, getWorlds } from '../lib/content';
+import noxusImg from '../assets/worlds/noxus.png';
 import { t, type Lang } from '../i18n/ui';
 import Layout from '../layouts/Layout.astro';
 import Header from './Header.astro';
@@ -92,6 +93,13 @@ const monkeyFrames = {
   burst2: await bg(monkeyBurst2, 834),
   remains: await bg(monkeyRemains, 834),
 };
+// Painel de Noxus que abre com o lado B do disco
+const noxusWorld = (await getWorlds(lang)).find((w) => w.id === 'noxus')!;
+const noxus = {
+  image: await responsive(noxusImg, [640, 1100, 1600]),
+  tagline: d.turntable.noxusTagline,
+  traits: noxusWorld.traits,
+};
 const disc = await bg(discImg, 1136);
 const discB = await bg(discBImg, 1136);
 const sheen = await bg(sheenImg, 1040);
@@ -133,14 +141,14 @@ const sheen = await bg(sheenImg, 1040);
           heading={d.turntable.heading}
           description={d.turntable.description}
         />
-        <Turntable client:visible disc={disc} discB={discB} sheen={sheen} tracks={tracks} text={d.turntable} />
+        <Turntable client:visible disc={disc} discB={discB} sheen={sheen} tracks={tracks} noxus={noxus} text={d.turntable} />
       </div>
     </section>
 
     <Cta lang={lang} />
     <Game lang={lang} />
   </main>
-  <Footer lang={lang} />
+  <Footer lang={lang} tracks={tracks} />
 </Layout>
 
 <style>

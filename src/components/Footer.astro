@@ -9,8 +9,10 @@ import { t, LOCALE_LINKS, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
+  tracks: { side: 'A' | 'B'; title: string; artist: string; album: string }[];
 }
-const { lang } = Astro.props;
+const { lang, tracks } = Astro.props;
+const first = tracks.find((tr) => tr.side === 'A') ?? tracks[0];
 const f = t(lang).footer;
 const league = LOCALE_LINKS[lang].league;
 const characters = await getCharacters(lang);
@@ -100,6 +102,24 @@ const drips = [
 
     <hr />
 
+    {/* Créditos musicais: mostram o lado que está no toca-discos (o toca-discos avisa por evento) */}
+    <div
+      class="music"
+      data-music
+      data-tracks={JSON.stringify(tracks.map(({ side, title, artist, album }) => ({ side, title, artist, album })))}
+      aria-live="polite"
+    >
+      <span class="music__head">{f.musicHead}</span>
+      <span class="music__side">{f.sideLabel} <span data-m="side">{first.side}</span></span>
+      <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music__dot" aria-hidden="true">·</span>
+      <span class="music__title" data-m="title">{first.title}</span>
+      <span class="music__dot" aria-hidden="true">—</span>
+      <span class="music__artist" data-m="artist">{first.artist}</span>
+      <span class="music__dot" aria-hidden="true">·</span>
+      <span class="music__album" data-m="album">{first.album}</span>
+    </div>
+
     <div class="bottom">
       <p class="legal">{f.legal}</p>
       <p class="credit">
@@ -149,6 +169,23 @@ const drips = [
       { threshold: 0.5 },
     ).observe(btn);
     btn.addEventListener('click', paint);
+  }
+
+  // Créditos musicais: o toca-discos dispara "arcane:track" com o lado e se está tocando.
+  const music = document.querySelector<HTMLElement>('[data-music]');
+  if (music) {
+    type T = { side: 'A' | 'B'; title: string; artist: string; album: string };
+    const tracks: T[] = JSON.parse(music.dataset.tracks ?? '[]');
+    const set = (key: keyof T, value: string) => {
+      const el = music.querySelector(`[data-m="${key}"]`);
+      if (el) el.textContent = value;
+    };
+    window.addEventListener('arcane:track', (e) => {
+      const { side, playing } = (e as CustomEvent<{ side: 'A' | 'B'; playing: boolean }>).detail;
+      const tr = tracks.find((x) => x.side === side);
+      if (tr) (['side', 'title', 'artist', 'album'] as const).forEach((k) => set(k, tr[k]));
+      music.classList.toggle('is-playing', playing);
+    });
   }
 </script>
 
@@ -229,7 +266,8 @@ const drips = [
 
   /* Wordmark/Spray do Figma: 6 letras, cada uma com 100 ms de espera + 400 ms ease-out,
      com o brilho do bico do spray andando na frente da tinta. */
-  .wordmark.is-painting :global(img) { animation: spray 3s both; }
+  /* Wordmark/Spray atualizado no Figma: 13 quadros, ~0,16 s cada (≈ 2,1 s no total) */
+  .wordmark.is-painting :global(img) { animation: spray 2.1s steps(12, end) both; }
   .nozzle {
     position: absolute;
     top: 30%;
@@ -243,27 +281,56 @@ const drips = [
     opacity: 0;
     pointer-events: none;
   }
-  .wordmark.is-painting .nozzle { animation: nozzle 3s both; }
+  .wordmark.is-painting .nozzle { animation: nozzle 2.1s steps(12, end) both; }
 
   @keyframes spray {
-    0%, 3.333% { clip-path: inset(0 94% 0 0); animation-timing-function: ease-out; }
-    16.667%, 20% { clip-path: inset(0 79% 0 0); animation-timing-function: ease-out; }
-    33.333%, 36.667% { clip-path: inset(0 64% 0 0); animation-timing-function: ease-out; }
-    50%, 53.333% { clip-path: inset(0 49% 0 0); animation-timing-function: ease-out; }
-    66.667%, 70% { clip-path: inset(0 34% 0 0); animation-timing-function: ease-out; }
-    83.333%, 86.667% { clip-path: inset(0 19% 0 0); animation-timing-function: ease-out; }
-    100% { clip-path: inset(0 0 0 0); }
+    from { clip-path: inset(0 94% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
   }
   @keyframes nozzle {
-    0% { left: 6%; opacity: 0; }
-    3.333% { left: 6%; opacity: 1; animation-timing-function: ease-out; }
-    16.667%, 20% { left: 21%; opacity: 1; animation-timing-function: ease-out; }
-    33.333%, 36.667% { left: 36%; animation-timing-function: ease-out; }
-    50%, 53.333% { left: 51%; animation-timing-function: ease-out; }
-    66.667%, 70% { left: 66%; animation-timing-function: ease-out; }
-    83.333%, 86.667% { left: 81%; opacity: 1; animation-timing-function: ease-out; }
-    97% { left: 96%; opacity: 1; }
+    0% { left: 6%; opacity: 1; }
+    95% { left: 96%; opacity: 1; }
     100% { left: 96%; opacity: 0; }
+  }
+
+  /* Créditos musicais (Music Credits do Figma) */
+  .music {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font: 400 14px/24px var(--font-body);
+    color: var(--color-text-muted);
+  }
+  .music__head,
+  .music__side {
+    font: 700 12px/16px var(--font-body);
+    letter-spacing: 0.16em;
+  }
+  .music__side { color: var(--color-brand-brass); }
+  .music__title { color: var(--color-text-primary); }
+  .music__artist { color: var(--color-text-secondary); }
+  /* Equalizador: só aparece enquanto o disco toca */
+  .music__eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+  .music.is-playing .music__eq { display: inline-flex; }
+  .music__eq i {
+    width: 3px;
+    height: 100%;
+    background: var(--color-brand-brass);
+    transform-origin: bottom;
+    animation: eq 0.9s ease-in-out infinite;
+  }
+  .music__eq i:nth-child(2) { animation-delay: -0.3s; }
+  .music__eq i:nth-child(3) { animation-delay: -0.6s; }
+  .music__eq i:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq {
+    0%, 100% { scale: 1 0.3; }
+    50% { scale: 1 1; }
   }
   .tagline { color: var(--color-brand-brass-soft); }
   hr {
@@ -342,7 +409,10 @@ const drips = [
     .links { width: 100%; }
   }
   @media (max-width: 720px) {
-    .links { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-xl) var(--spacing-lg); }
+    /* Footer Breakpoint=Mobile do Figma: colunas em coluna única, links com linha de 44 px */
+    .links { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+    .links ul { gap: 0; }
+    .links a { display: flex; align-items: center; min-height: 44px; }
     .actions, .actions .btn { width: 100%; min-width: 0; }
     .bottom { flex-direction: column; align-items: flex-start; }
     .brand { padding-top: 120px; }

@@ -5,10 +5,14 @@
   gap: var(--spacing-lg);
   width: 100%;
 }
+/* Cor de cada lado do disco (Turntable/Play): A ciano, B vermelho */
+.turntable.side-a { --side: var(--color-cyan-500); --side-soft: var(--color-cyan-300); --side-glow: var(--theme-accent); }
+.turntable.side-b { --side: var(--color-red-500); --side-soft: var(--color-red-300); --side-glow: var(--color-red-500); }
+
 .turntable__screen {
   position: relative;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 1440 / 752;
   overflow: hidden;
   background: var(--color-bg-page);
 }
@@ -17,7 +21,7 @@
   left: 0;
   top: 0;
   width: 1440px;
-  height: 720px;
+  height: 752px;
   transform-origin: 0 0;
 }
 .turntable .stage > * { position: absolute; }
@@ -37,10 +41,10 @@
   background: var(--color-bg-elevated);
   border: 4px solid var(--color-brand-brass);
   border-radius: 32px;
-  box-shadow: 0 0 8px var(--theme-accent);
+  box-shadow: 0 0 8px var(--side-glow);
   transition: box-shadow 0.6s;
 }
-.is-playing .plinth { box-shadow: 0 0 26px var(--theme-accent); }
+.is-playing .plinth { box-shadow: 0 0 26px var(--side-glow); }
 .plinth-inner {
   left: 304px; top: 124px; width: 832px; height: 492px;
   border: 1.5px solid var(--color-brand-brass-soft);
@@ -151,26 +155,208 @@
   background: radial-gradient(ellipse at center, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / 0.55) 100%);
 }
 
-.turntable__controls {
-  position: absolute;
+/* Turntable/Play: botão de latão no toca-discos (128 x 152 em 956, 436 do palco) */
+.tt-play {
+  left: 956px;
+  top: 436px;
+  width: 128px;
+  height: 152px;
+  border-radius: 50%;
+}
+.tt-play > span { position: absolute; display: block; }
+.tt-play__glow {
   left: 0;
-  right: 0;
-  bottom: 1.1%;
-  display: flex;
-  justify-content: center;
-  gap: var(--spacing-md);
+  top: 0;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--side) 55%, transparent) 0%, transparent 70%);
+  opacity: 0.7;
+  transition: opacity 0.25s, scale 0.25s;
+}
+.tt-play__bezel {
+  left: 16px;
+  top: 16px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-brand-brass-soft), var(--color-brand-brass) 55%, #7a5d22);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.55), inset 0 -3px 6px rgb(0 0 0 / 0.35);
+  transition: background 0.25s;
+}
+.tt-play__lens {
+  left: 28px;
+  top: 28px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 40% 35%, var(--side-soft), var(--side) 60%, color-mix(in srgb, var(--side) 60%, black));
+  box-shadow: inset 0 0 0 2px rgb(5 6 15 / 0.7);
+  transition: filter 0.25s;
+}
+.tt-play__gloss {
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  width: 44px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0));
+}
+.tt-play__icon {
+  position: relative;
+  width: 24px;
+  height: 28px;
+  fill: var(--color-ink-950);
+  translate: 2px 0;
+}
+.is-playing .tt-play__icon { translate: 0 0; }
+.tt-play__label {
+  left: 0;
+  top: 124px;
+  width: 128px;
+  text-align: center;
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.16em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.tt-play:hover .tt-play__glow { opacity: 1; scale: 1.08; }
+.tt-play:hover .tt-play__bezel { background: radial-gradient(circle at 35% 30%, #fff3cf, var(--color-brand-brass-soft) 55%, var(--color-brand-brass)); }
+.tt-play:hover .tt-play__lens { filter: brightness(1.15); }
+.tt-play:disabled { cursor: wait; opacity: 0.75; }
+/* Playing: anel e brilho forte */
+.is-playing .tt-play__glow { opacity: 1; scale: 1.15; animation: pulse-glow 1.6s ease-in-out infinite; }
+.is-playing .tt-play__lens { box-shadow: inset 0 0 0 2px rgb(5 6 15 / 0.7), 0 0 0 4px color-mix(in srgb, var(--side) 45%, transparent); }
+@keyframes pulse-glow { 50% { opacity: 0.7; } }
+
+/* Ver disco lado B / Voltar ao lado A (Button/Side B, 230 x 56 em 605, 688) */
+.tt-side {
+  left: 605px;
+  top: 688px;
+  width: 230px;
+  padding: 0 16px;
 }
 
-.turntable__now {
+/* Painel de Noxus (Section/Noxus, 1440 x 880): abre embaixo quando o lado B entra */
+.noxus {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  transition: grid-template-rows 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.side-b .noxus { grid-template-rows: 1fr; }
+.noxus__inner {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-red-950);
+  container-type: inline-size;
+}
+/* A borda de latão só aparece com o painel aberto (fechado ela virava uma linha solta) */
+.side-b .noxus__inner { border-top: 2px solid var(--color-brand-brass); }
+.turntable:not(.side-b) .noxus { margin-top: 0; }
+.side-b .noxus__inner { min-height: min(880px, 61.1cqw); }
+.noxus__inner > * { position: absolute; }
+.noxus__img {
+  right: 0;
+  top: 0;
+  width: 61.1%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.06;
+  transition: opacity 1s 0.3s, scale 1.6s 0.3s;
+}
+.side-b .noxus__img { opacity: 0.55; scale: 1; }
+.noxus__scrim {
+  left: 38.9%;
+  top: 0;
+  width: 36.1%;
+  height: 100%;
+  background: linear-gradient(to right, var(--color-red-950), rgb(43 7 12 / 0));
+}
+.noxus__forge { left: 15.3%; bottom: -16%; width: 69.4%; max-width: none; opacity: 0.9; }
+.noxus__fade {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(to bottom, rgb(43 7 12 / 0), rgb(43 7 12 / 0.92));
+}
+.noxus__embers { inset: 0; pointer-events: none; }
+.noxus__embers span {
+  position: absolute;
+  border-radius: 50%;
+  background: #ff6f2e;
+  box-shadow: 0 0 8px #ff6f2e, 0 0 16px rgb(255 111 46 / 0.6);
+  opacity: 0;
+}
+.side-b .noxus__embers span { animation: ember 6s linear infinite; }
+@keyframes ember {
+  0% { opacity: 0; translate: 0 0; }
+  12% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { opacity: 0; translate: 18px -220px; }
+}
+.noxus__content {
+  left: clamp(20px, 5.6%, 80px);
+  top: 17%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: min(560px, 80%);
+}
+.noxus__content > * {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.6s, translate 0.6s;
+}
+.side-b .noxus__content > * { opacity: 1; translate: 0 0; }
+.side-b .noxus__content > :nth-child(1) { transition-delay: 0.45s; }
+.side-b .noxus__content > :nth-child(2) { transition-delay: 0.55s; }
+.side-b .noxus__content > :nth-child(3) { transition-delay: 0.65s; }
+.side-b .noxus__content > :nth-child(4) { transition-delay: 0.75s; }
+.side-b .noxus__content > :nth-child(5) { transition-delay: 0.85s; }
+.noxus__eyebrow { color: var(--color-red-300); }
+.noxus__divider { display: block; width: 96px; height: 2px; background: var(--color-brand-brass); }
+.noxus__title { font: 700 clamp(40px, 3.9vw, 56px) / 1.14 var(--font-display); }
+.noxus__tagline { color: var(--color-text-secondary); }
+.noxus__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.noxus__chips li {
+  padding: 8px 16px;
+  border: 1.5px solid var(--color-red-500);
+  border-radius: var(--radius-full);
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.16em;
+}
+.noxus__cue {
+  left: 50%;
+  bottom: 9.8%;
+  translate: -50% 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  text-align: center;
+  gap: 6px;
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.6s 1s;
 }
-.now__side { color: var(--theme-accent-soft); }
-.now__title { font: 500 28px/1.3 var(--font-editorial); }
-.now__artist { color: var(--color-text-muted); }
+.side-b .noxus__cue { opacity: 1; }
+.noxus__cue img { animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 50% { translate: 0 4px; } }
 
 .turntable__embed {
   width: min(560px, 100%);
@@ -190,10 +376,22 @@
   width: 100%;
 }
 
+/* O painel encosta nas bordas da seção (como no Figma, largura total) */
+.turntable { gap: 0; }
+.turntable .noxus { margin-top: var(--spacing-lg); }
+.turntable__embed { margin-top: var(--spacing-lg); }
+
 @media (max-width: 900px) {
-  .turntable__controls {
-    position: static;
-    flex-wrap: wrap;
-    margin-top: var(--spacing-md);
+  /* No celular o botão "lado B" sai de baixo do palco para continuar legível */
+  .tt-side {
+    position: static !important;
   }
+  .turntable__screen { overflow: visible; }
+  .noxus__inner,
+  .side-b .noxus__inner { min-height: 0; }
+  .side-b .noxus__inner { padding-bottom: 96px; }
+  .noxus__img { position: relative; width: 100%; height: 260px; }
+  .noxus__scrim { display: none; }
+  .noxus__content { position: relative; left: auto; top: auto; width: auto; padding: 32px 20px 0; }
+  .noxus__forge { display: none; }
 }
