@@ -6,14 +6,20 @@ import { bg } from '../lib/images';
 import vialFloat from '../assets/misc/vial-float.png';
 import concreteImg from '../assets/tex/concrete.jpg';
 import halftoneImg from '../assets/tex/halftone.jpg';
+import { t, type Lang } from '../i18n/ui';
 
-const episodes = await getEpisodes();
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).episodes;
+const episodes = await getEpisodes(lang);
 const concrete = await bg(concreteImg, 1600, 'jpeg');
 const halftone = await bg(halftoneImg, 480, 'jpeg');
 const acts = [
-  { n: 1, label: 'ATO I', color: 'var(--color-cyan-500)' },
-  { n: 2, label: 'ATO II', color: 'var(--color-pink-500)' },
-  { n: 3, label: 'ATO III', color: 'var(--color-lime-500)' },
+  { n: 1, label: d.acts[0], color: 'var(--color-cyan-500)' },
+  { n: 2, label: d.acts[1], color: 'var(--color-pink-500)' },
+  { n: 3, label: d.acts[2], color: 'var(--color-lime-500)' },
 ];
 ---
 
@@ -29,9 +35,9 @@ const acts = [
   <div class="wrap">
     <SectionHeader
       id="episodios-title"
-      eyebrow="EPISÓDIOS"
-      heading="Nove capítulos, três atos"
-      description="Títulos originais da temporada 1. Passe o mouse para acender o card."
+      eyebrow={d.eyebrow}
+      heading={d.heading}
+      description={d.description}
     />
     <div class="acts">
       {

@@ -4,14 +4,21 @@ import Diagnosis from './Diagnosis.astro';
 import { bg } from '../lib/images';
 import jinx from '../assets/chars/jinx.png';
 import halftoneImg from '../assets/tex/halftone.jpg';
+import { t, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const all = t(Astro.props.lang);
+const d = all.jinx;
 const halftone = await bg(halftoneImg, 1600, 'jpeg');
-const stickers = [
-  { label: 'Explosiva', color: 'var(--color-lime-500)', tilt: '3deg' },
-  { label: 'Genial', color: 'var(--color-pink-500)', tilt: '-2deg' },
-  { label: 'Imprevisível', color: 'var(--color-cyan-500)', tilt: '2deg' },
-  { label: 'Leal a Silco', color: 'var(--color-lime-500)', tilt: '-3deg' },
+const look = [
+  { color: 'var(--color-lime-500)', tilt: '3deg' },
+  { color: 'var(--color-pink-500)', tilt: '-2deg' },
+  { color: 'var(--color-cyan-500)', tilt: '2deg' },
+  { color: 'var(--color-lime-500)', tilt: '-3deg' },
 ];
+const stickers = look.map((l, i) => ({ ...l, label: d.stickers[i] }));
 ---
 
 <section class="spot" aria-labelledby="jinx-name" style={`--halftone:url(${halftone})`}>
@@ -34,21 +41,19 @@ const stickers = [
 
   <div class="content wrap">
     <div class="inner" data-reveal>
-      <p class="t-label eyebrow">CAMPEÃ · ZAUN</p>
+      <p class="t-label eyebrow">{d.eyebrow}</p>
       <h2 class="name" id="jinx-name">JINX</h2>
-      <p class="t-lead tagline">Caos com assinatura própria.</p>
-      <p class="t-body-lg">
-        Nascida Powder, cresceu na sombra da irmã mais velha. Depois de uma perda que mudou tudo, virou Jinx: criativa,
-        imprevisível e perigosa. Cada explosão é uma tentativa de ser vista.
-      </p>
-      <ul class="stickers" aria-label="Traços">
+      <p class="t-lead tagline">{d.tagline}</p>
+      <p class="t-body-lg">{d.bio}</p>
+      <ul class="stickers" aria-label={all.traitsLabel}>
         {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
       </ul>
       <Diagnosis
+        title={all.diagnosis}
         bars={[
-          { label: 'Caos', value: 100, color: 'var(--color-pink-500)' },
-          { label: 'Pontaria', value: 90, color: 'var(--color-cyan-500)' },
-          { label: 'Paciência', value: 5, color: 'var(--color-lime-500)' },
+          { label: d.bars[0], value: 100, color: 'var(--color-pink-500)' },
+          { label: d.bars[1], value: 90, color: 'var(--color-cyan-500)' },
+          { label: d.bars[2], value: 5, color: 'var(--color-lime-500)' },
         ]}
       />
     </div>

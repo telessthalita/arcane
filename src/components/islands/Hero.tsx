@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ResponsiveImage } from '../../lib/images';
 import { LINKS } from '../../lib/links';
+import type { Dict } from '../../i18n/ui';
 import './Hero.css';
 
 export type HeroCharacter = {
@@ -18,11 +19,11 @@ export type HeroCharacter = {
   tile: string;
 };
 
-type Props = { characters: HeroCharacter[]; smoke: string; brick: string };
+type Props = { characters: HeroCharacter[]; smoke: string; brick: string; text: Dict['hero'] };
 
 const COVER_MS = 550;
 
-export default function Hero({ characters, smoke, brick }: Props) {
+export default function Hero({ characters, smoke, brick, text }: Props) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<'idle' | 'smoke' | 'reveal'>('idle');
   const busy = useRef(false);
@@ -92,7 +93,7 @@ export default function Hero({ characters, smoke, brick }: Props) {
       id="topo"
       className={`hero is-${phase}`}
       data-theme={current.id}
-      aria-label="Personagens de Arcane"
+      aria-label={text.label}
       style={{ '--smoke': `url(${smoke})`, '--brick': `url(${brick})` } as React.CSSProperties}
     >
       <div className="hero__bg" aria-hidden="true">
@@ -137,17 +138,17 @@ export default function Hero({ characters, smoke, brick }: Props) {
         <p className="t-body-lg hero__bio">{current.bio}</p>
         <div className="hero__actions">
           <a className="btn btn--primary" href="#serie">
-            Ver trajetória
+            {text.trajectory}
           </a>
           <a className="btn btn--secondary" href={LINKS.netflix} target="_blank" rel="noopener">
-            Assistir na Netflix
+            {text.watchNetflix}
           </a>
         </div>
       </div>
 
       <div className="hero__select">
         <p className="t-label hero__select-label" id="hero-select-label">
-          Selecione seu personagem
+          {text.select}
         </p>
         <div className="hero__tiles" role="radiogroup" aria-labelledby="hero-select-label" ref={tilesRef} onKeyDown={onKeyDown}>
           {characters.map((c, i) => (

@@ -1,0 +1,542 @@
+// Textos fixos do site em português, inglês e espanhol.
+// O português é a referência: os outros idiomas precisam ter exatamente as mesmas chaves
+// (o TypeScript reclama se faltar alguma).
+
+export const LANGS = ['pt', 'en', 'es'] as const;
+export type Lang = (typeof LANGS)[number];
+
+export const LANG_META: Record<Lang, { label: string; code: string; htmlLang: string; path: string }> = {
+  pt: { label: 'Português', code: 'PT', htmlLang: 'pt-BR', path: '/' },
+  en: { label: 'English', code: 'EN', htmlLang: 'en', path: '/en/' },
+  es: { label: 'Español', code: 'ES', htmlLang: 'es', path: '/es/' },
+};
+
+const pt = {
+  meta: {
+    title: 'Arcane · Duas cidades, uma faísca',
+    description:
+      'Site de fã de Arcane: Piltover, Zaun, Jinx, Vi e os nove episódios da primeira temporada. Projeto sem vínculo oficial.',
+  },
+  skip: 'Pular para o conteúdo',
+  nav: {
+    label: 'Principal',
+    home: 'Arcane, voltar ao topo',
+    series: 'Série',
+    characters: 'Personagens',
+    episodes: 'Episódios',
+    worlds: 'Mundos',
+    game: 'O Jogo',
+    watch: 'Assistir',
+    openMenu: 'Abrir menu',
+    closeMenu: 'Fechar menu',
+    language: 'Idioma',
+  },
+  hero: {
+    label: 'Personagens de Arcane',
+    act: 'ATO I',
+    trajectory: 'Ver trajetória',
+    watchNetflix: 'Assistir na Netflix',
+    select: 'Selecione seu personagem',
+  },
+  tape: {
+    label: 'Pólvora, hextech, shimmer, caos',
+    pink: ['JINX WAS HERE', 'PILTOVER', 'BOOM', 'ZAUN'],
+    lime: ['PÓLVORA', 'HEXTECH', 'SHIMMER', 'CAOS'],
+  },
+  worlds: {
+    eyebrow: 'MUNDOS',
+    heading: 'Acima e abaixo da ponte',
+    description:
+      'Duas cidades coladas uma na outra e uma terceira batendo à porta. Luz, poder, fumaça e guerra: escolha por onde entrar.',
+    enter: 'Entrando em',
+    enterLabel: 'Entrar em',
+    back: 'CLIQUE PARA VOLTAR',
+  },
+  story: {
+    eyebrow: 'A HISTÓRIA',
+    heading: 'Uma ponte, duas cidades, uma faísca',
+    description: 'Três atos de uma guerra que começou com uma criança, um cristal e uma explosão. Sem spoilers do final.',
+    act: 'ATO',
+    chapters: [
+      {
+        title: 'Os órfãos de Zaun',
+        text: 'Depois da revolta fracassada de Vander contra Piltover, Vi e Powder crescem entre becos, dívidas e promessas. Um roubo na cidade de cima parece pequeno, mas termina em tragédia e separa as irmãs.',
+      },
+      {
+        title: 'Duas cidades, dois destinos',
+        text: 'Anos depois, Vi reencontra uma Zaun dominada por Silco e uma irmã que agora responde por Jinx. Em Piltover, Jayce e Viktor transformam a hextech em progresso, política e promessa de cura.',
+      },
+      {
+        title: 'O preço do progresso',
+        text: 'Caitlyn cruza a ponte atrás da verdade. Alianças se rompem, a ciência cobra caro, o Shimmer corre solto e as duas cidades chegam ao limite do que conseguem suportar.',
+      },
+    ],
+  },
+  traitsLabel: 'Traços',
+  diagnosis: 'DIAGNÓSTICO (NÃO OFICIAL)',
+  jinx: {
+    eyebrow: 'CAMPEÃ · ZAUN',
+    tagline: 'Caos com assinatura própria.',
+    bio: 'Nascida Powder, cresceu na sombra da irmã mais velha. Depois de uma perda que mudou tudo, virou Jinx: criativa, imprevisível e perigosa. Cada explosão é uma tentativa de ser vista.',
+    stickers: ['Explosiva', 'Genial', 'Imprevisível', 'Leal a Silco'],
+    bars: ['Caos', 'Pontaria', 'Paciência'],
+  },
+  monkey: {
+    label: 'O macaquinho da Jinx',
+    title: 'O MACAQUINHO DA JINX',
+    intro: 'Aperte iniciar e conte as batidas: três pratos, um estouro.',
+    beat: 'Batida {n} de 3...',
+    beats: '{n} de 3 batidas',
+    boom: 'BOOM. Era isso que ela queria te mostrar.',
+    start: 'Iniciar',
+    restart: 'Reiniciar',
+    soundOn: 'Som ligado',
+    soundOff: 'Som desligado',
+    hint: 'Clique em “Iniciar”. No estouro, o neon toma a página inteira.',
+  },
+  vi: {
+    eyebrow: 'CAMPEÃ · ZAUN → PILTOVER',
+    tagline: 'Punhos primeiro, perguntas depois.',
+    bio: 'Irmã mais velha de Powder, aprendeu cedo que proteger alguém custa caro. Dura, leal e teimosa, ela troca as ruas de Zaun por Piltover para recuperar a única família que lhe restou.',
+    stickers: ['Leal', 'Teimosa', 'Protetora', 'Direta'],
+    bars: ['Força', 'Lealdade', 'Paciência'],
+    cta: 'Conhecer a Vi',
+  },
+  cast: {
+    eyebrow: 'ELENCO',
+    heading: 'Quem mais cruza o caminho',
+    tabs: 'Escolha um personagem',
+  },
+  poison: {
+    eyebrow: 'VENENO · SHIMMER',
+    title: 'O VENENO DO SILCO',
+    tagline: 'Uma gota basta para mudar Zaun.',
+    text: 'O Shimmer é a droga roxa que Silco espalha pelas ruas de Zaun. Criada por Singed, promete força e velocidade e cobra caro do corpo e da mente de quem usa. Cada frasco carrega o preço de uma cidade livre.',
+    stickersLabel: 'Sobre o Shimmer',
+    stickers: ['Viciante', 'Criado por Singed', 'Distribuído por Silco'],
+    note: 'Sinal de alerta: não tente isso em casa.',
+  },
+  episodes: {
+    eyebrow: 'EPISÓDIOS',
+    heading: 'Nove capítulos, três atos',
+    description: 'Títulos originais da temporada 1. Passe o mouse para acender o card.',
+    acts: ['ATO I', 'ATO II', 'ATO III'],
+  },
+  turntable: {
+    eyebrow: 'TRILHA',
+    heading: 'Dê o play',
+    description: 'Clique no disco ou no botão: a agulha desce e o disco começa a girar.',
+    play: 'Tocar',
+    stop: 'Parar',
+    flipToB: 'Virar o disco · Lado B',
+    flipToA: 'Voltar ao lado A',
+    side: 'LADO',
+    record: '{action} o disco, lado {side}',
+    noTrack: 'Música ainda não escolhida',
+    credits:
+      'As músicas tocam pelo player oficial do Spotify. Direitos das faixas pertencem a seus autores e gravadoras. Sem login no Spotify, o player toca uma prévia de 30 segundos.',
+    playing: 'Tocando lado {side}',
+    stopped: 'Disco parado, lado {side}',
+  },
+  cta: {
+    title: 'ASSISTA A ARCANE',
+    tagline: 'Dois mundos, uma faísca e nenhum caminho de volta.',
+    button: 'Assistir na Netflix',
+  },
+  game: {
+    eyebrow: 'O JOGO',
+    heading: 'Arcane nasceu em League of Legends',
+    description: 'Piltover, Zaun e seus personagens vêm de Runeterra,\no mundo do jogo da Riot Games.',
+    text: 'League of Legends é um jogo online gratuito da Riot Games, em que duas equipes de cinco jogadores controlam campeões e disputam o mapa. Jinx, Vi, Caitlyn, Jayce, Viktor e Ekko também são campeões jogáveis.',
+    stats: ['LANÇAMENTO', 'EQUIPES', 'GRATUITO'],
+    play: 'Jogar agora',
+    runeterra: 'Conhecer Runeterra',
+    panel: 'CAMPEÃS E CAMPEÕES DE ARCANE',
+    note: 'Silco e outros personagens da série não são campeões jogáveis.',
+  },
+  footer: {
+    tagline: 'Duas cidades. Uma faísca.',
+    repaint: 'Arcane (repintar o grafite)',
+    aboutHead: 'SOBRE ESTE PROJETO',
+    about: 'Conceito de site de fã para as temporadas de Arcane. Projeto sem vínculo oficial.',
+    watchNetflix: 'Assistir na Netflix',
+    playLeague: 'Jogar League of Legends',
+    nav: 'Rodapé',
+    seriesHead: 'SÉRIE',
+    synopsis: 'Sinopse',
+    story: 'A história',
+    worlds: 'Mundos',
+    game: 'O jogo',
+    charactersHead: 'PERSONAGENS',
+    episodesHead: 'EPISÓDIOS',
+    acts: ['Ato I', 'Ato II', 'Ato III'],
+    watchHead: 'ASSISTIR',
+    playHead: 'JOGAR',
+    legal:
+      'Arcane e League of Legends são marcas da Riot Games. Série produzida pela Fortiche e distribuída pela Netflix. Imagens e textos deste site são um conceito de fã, sem fins comerciais.',
+    madeBy: 'Desenvolvido por',
+    and: 'e',
+    biatriz: 'biatriz, portfólio da designer (abre em nova aba)',
+    thalita: 'TT, site da Thalita Teles (abre em nova aba)',
+  },
+};
+
+export type Dict = typeof pt;
+
+const en: Dict = {
+  meta: {
+    title: 'Arcane · Two cities, one spark',
+    description:
+      'An Arcane fan site: Piltover, Zaun, Jinx, Vi and the nine episodes of season one. Not an official project.',
+  },
+  skip: 'Skip to content',
+  nav: {
+    label: 'Main',
+    home: 'Arcane, back to top',
+    series: 'Series',
+    characters: 'Characters',
+    episodes: 'Episodes',
+    worlds: 'Worlds',
+    game: 'The Game',
+    watch: 'Watch',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    language: 'Language',
+  },
+  hero: {
+    label: 'Arcane characters',
+    act: 'ACT I',
+    trajectory: 'See their story',
+    watchNetflix: 'Watch on Netflix',
+    select: 'Choose your character',
+  },
+  tape: {
+    label: 'Gunpowder, hextech, shimmer, chaos',
+    pink: ['JINX WAS HERE', 'PILTOVER', 'BOOM', 'ZAUN'],
+    lime: ['GUNPOWDER', 'HEXTECH', 'SHIMMER', 'CHAOS'],
+  },
+  worlds: {
+    eyebrow: 'WORLDS',
+    heading: 'Above and below the bridge',
+    description:
+      'Two cities pressed against each other and a third knocking at the door. Light, power, smoke and war: pick your way in.',
+    enter: 'Entering',
+    enterLabel: 'Enter',
+    back: 'CLICK TO GO BACK',
+  },
+  story: {
+    eyebrow: 'THE STORY',
+    heading: 'One bridge, two cities, one spark',
+    description: 'Three acts of a war that began with a child, a crystal and an explosion. No spoilers for the ending.',
+    act: 'ACT',
+    chapters: [
+      {
+        title: 'The orphans of Zaun',
+        text: "After Vander's failed uprising against Piltover, Vi and Powder grow up among alleys, debts and promises. A heist in the city above seems small, but it ends in tragedy and tears the sisters apart.",
+      },
+      {
+        title: 'Two cities, two fates',
+        text: 'Years later, Vi returns to a Zaun ruled by Silco and a sister who now answers to Jinx. In Piltover, Jayce and Viktor turn hextech into progress, politics and the promise of a cure.',
+      },
+      {
+        title: 'The price of progress',
+        text: 'Caitlyn crosses the bridge chasing the truth. Alliances break, science comes at a cost, Shimmer runs wild and both cities reach the limit of what they can bear.',
+      },
+    ],
+  },
+  traitsLabel: 'Traits',
+  diagnosis: 'DIAGNOSIS (UNOFFICIAL)',
+  jinx: {
+    eyebrow: 'CHAMPION · ZAUN',
+    tagline: 'Chaos with a signature.',
+    bio: 'Born Powder, she grew up in her older sister’s shadow. After a loss that changed everything, she became Jinx: creative, unpredictable and dangerous. Every explosion is an attempt to be seen.',
+    stickers: ['Explosive', 'Brilliant', 'Unpredictable', 'Loyal to Silco'],
+    bars: ['Chaos', 'Aim', 'Patience'],
+  },
+  monkey: {
+    label: "Jinx's monkey",
+    title: "JINX'S MONKEY",
+    intro: 'Hit start and count the beats: three cymbals, one blast.',
+    beat: 'Beat {n} of 3...',
+    beats: '{n} of 3 beats',
+    boom: 'BOOM. That’s what she wanted to show you.',
+    start: 'Start',
+    restart: 'Restart',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
+    hint: 'Click “Start”. When it blows, the neon takes over the whole page.',
+  },
+  vi: {
+    eyebrow: 'CHAMPION · ZAUN → PILTOVER',
+    tagline: 'Fists first, questions later.',
+    bio: 'Powder’s older sister learned early that protecting someone comes at a price. Tough, loyal and stubborn, she trades the streets of Zaun for Piltover to win back the only family she has left.',
+    stickers: ['Loyal', 'Stubborn', 'Protective', 'Blunt'],
+    bars: ['Strength', 'Loyalty', 'Patience'],
+    cta: 'Meet Vi',
+  },
+  cast: {
+    eyebrow: 'CAST',
+    heading: 'Who else crosses their path',
+    tabs: 'Choose a character',
+  },
+  poison: {
+    eyebrow: 'POISON · SHIMMER',
+    title: "SILCO'S POISON",
+    tagline: 'One drop is enough to change Zaun.',
+    text: 'Shimmer is the purple drug Silco spreads through the streets of Zaun. Created by Singed, it promises strength and speed and takes a heavy toll on the body and mind of whoever uses it. Every vial carries the price of a free city.',
+    stickersLabel: 'About Shimmer',
+    stickers: ['Addictive', 'Made by Singed', 'Sold by Silco'],
+    note: 'Warning: do not try this at home.',
+  },
+  episodes: {
+    eyebrow: 'EPISODES',
+    heading: 'Nine chapters, three acts',
+    description: 'Original season 1 titles. Hover to light up a card.',
+    acts: ['ACT I', 'ACT II', 'ACT III'],
+  },
+  turntable: {
+    eyebrow: 'SOUNDTRACK',
+    heading: 'Press play',
+    description: 'Click the record or the button: the needle drops and the record starts spinning.',
+    play: 'Play',
+    stop: 'Stop',
+    flipToB: 'Flip the record · Side B',
+    flipToA: 'Back to side A',
+    side: 'SIDE',
+    record: '{action} the record, side {side}',
+    noTrack: 'No song picked yet',
+    credits:
+      'Songs play through the official Spotify player. Track rights belong to their authors and labels. Without a Spotify login, the player plays a 30-second preview.',
+    playing: 'Playing side {side}',
+    stopped: 'Record stopped, side {side}',
+  },
+  cta: {
+    title: 'WATCH ARCANE',
+    tagline: 'Two worlds, one spark and no way back.',
+    button: 'Watch on Netflix',
+  },
+  game: {
+    eyebrow: 'THE GAME',
+    heading: 'Arcane was born in League of Legends',
+    description: 'Piltover, Zaun and their characters come from Runeterra,\nthe world of Riot Games’ game.',
+    text: 'League of Legends is a free online game by Riot Games, where two teams of five players control champions and fight over the map. Jinx, Vi, Caitlyn, Jayce, Viktor and Ekko are playable champions too.',
+    stats: ['RELEASE', 'TEAMS', 'FREE'],
+    play: 'Play now',
+    runeterra: 'Explore Runeterra',
+    panel: 'ARCANE CHAMPIONS',
+    note: 'Silco and other characters from the series are not playable champions.',
+  },
+  footer: {
+    tagline: 'Two cities. One spark.',
+    repaint: 'Arcane (repaint the graffiti)',
+    aboutHead: 'ABOUT THIS PROJECT',
+    about: 'A fan site concept for the seasons of Arcane. Not an official project.',
+    watchNetflix: 'Watch on Netflix',
+    playLeague: 'Play League of Legends',
+    nav: 'Footer',
+    seriesHead: 'SERIES',
+    synopsis: 'Synopsis',
+    story: 'The story',
+    worlds: 'Worlds',
+    game: 'The game',
+    charactersHead: 'CHARACTERS',
+    episodesHead: 'EPISODES',
+    acts: ['Act I', 'Act II', 'Act III'],
+    watchHead: 'WATCH',
+    playHead: 'PLAY',
+    legal:
+      'Arcane and League of Legends are trademarks of Riot Games. Series produced by Fortiche and distributed by Netflix. Images and text on this site are a fan concept, with no commercial purpose.',
+    madeBy: 'Made by',
+    and: 'and',
+    biatriz: 'biatriz, designer portfolio (opens in a new tab)',
+    thalita: 'TT, Thalita Teles website (opens in a new tab)',
+  },
+};
+
+const es: Dict = {
+  meta: {
+    title: 'Arcane · Dos ciudades, una chispa',
+    description:
+      'Sitio fan de Arcane: Piltover, Zaun, Jinx, Vi y los nueve episodios de la primera temporada. Proyecto sin vínculo oficial.',
+  },
+  skip: 'Saltar al contenido',
+  nav: {
+    label: 'Principal',
+    home: 'Arcane, volver arriba',
+    series: 'Serie',
+    characters: 'Personajes',
+    episodes: 'Episodios',
+    worlds: 'Mundos',
+    game: 'El Juego',
+    watch: 'Ver',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    language: 'Idioma',
+  },
+  hero: {
+    label: 'Personajes de Arcane',
+    act: 'ACTO I',
+    trajectory: 'Ver su historia',
+    watchNetflix: 'Ver en Netflix',
+    select: 'Elige tu personaje',
+  },
+  tape: {
+    label: 'Pólvora, hextech, shimmer, caos',
+    pink: ['JINX WAS HERE', 'PILTOVER', 'BOOM', 'ZAUN'],
+    lime: ['PÓLVORA', 'HEXTECH', 'SHIMMER', 'CAOS'],
+  },
+  worlds: {
+    eyebrow: 'MUNDOS',
+    heading: 'Arriba y abajo del puente',
+    description:
+      'Dos ciudades pegadas una a la otra y una tercera llamando a la puerta. Luz, poder, humo y guerra: elige por dónde entrar.',
+    enter: 'Entrando en',
+    enterLabel: 'Entrar en',
+    back: 'HAZ CLIC PARA VOLVER',
+  },
+  story: {
+    eyebrow: 'LA HISTORIA',
+    heading: 'Un puente, dos ciudades, una chispa',
+    description: 'Tres actos de una guerra que empezó con una niña, un cristal y una explosión. Sin spoilers del final.',
+    act: 'ACTO',
+    chapters: [
+      {
+        title: 'Los huérfanos de Zaun',
+        text: 'Tras la revuelta fallida de Vander contra Piltover, Vi y Powder crecen entre callejones, deudas y promesas. Un robo en la ciudad de arriba parece pequeño, pero termina en tragedia y separa a las hermanas.',
+      },
+      {
+        title: 'Dos ciudades, dos destinos',
+        text: 'Años después, Vi vuelve a una Zaun dominada por Silco y a una hermana que ahora responde al nombre de Jinx. En Piltover, Jayce y Viktor convierten la hextech en progreso, política y promesa de cura.',
+      },
+      {
+        title: 'El precio del progreso',
+        text: 'Caitlyn cruza el puente en busca de la verdad. Las alianzas se rompen, la ciencia sale cara, el Shimmer corre sin control y las dos ciudades llegan al límite de lo que pueden soportar.',
+      },
+    ],
+  },
+  traitsLabel: 'Rasgos',
+  diagnosis: 'DIAGNÓSTICO (NO OFICIAL)',
+  jinx: {
+    eyebrow: 'CAMPEONA · ZAUN',
+    tagline: 'Caos con firma propia.',
+    bio: 'Nacida Powder, creció a la sombra de su hermana mayor. Tras una pérdida que lo cambió todo, se convirtió en Jinx: creativa, impredecible y peligrosa. Cada explosión es un intento de ser vista.',
+    stickers: ['Explosiva', 'Genial', 'Impredecible', 'Leal a Silco'],
+    bars: ['Caos', 'Puntería', 'Paciencia'],
+  },
+  monkey: {
+    label: 'El monito de Jinx',
+    title: 'EL MONITO DE JINX',
+    intro: 'Pulsa iniciar y cuenta los golpes: tres platillos, una explosión.',
+    beat: 'Golpe {n} de 3...',
+    beats: '{n} de 3 golpes',
+    boom: 'BOOM. Eso era lo que quería mostrarte.',
+    start: 'Iniciar',
+    restart: 'Reiniciar',
+    soundOn: 'Sonido activado',
+    soundOff: 'Sonido desactivado',
+    hint: 'Haz clic en “Iniciar”. En la explosión, el neón se apodera de toda la página.',
+  },
+  vi: {
+    eyebrow: 'CAMPEONA · ZAUN → PILTOVER',
+    tagline: 'Primero los puños, luego las preguntas.',
+    bio: 'La hermana mayor de Powder aprendió pronto que proteger a alguien sale caro. Dura, leal y terca, cambia las calles de Zaun por Piltover para recuperar a la única familia que le queda.',
+    stickers: ['Leal', 'Terca', 'Protectora', 'Directa'],
+    bars: ['Fuerza', 'Lealtad', 'Paciencia'],
+    cta: 'Conocer a Vi',
+  },
+  cast: {
+    eyebrow: 'REPARTO',
+    heading: 'Quién más se cruza en el camino',
+    tabs: 'Elige un personaje',
+  },
+  poison: {
+    eyebrow: 'VENENO · SHIMMER',
+    title: 'EL VENENO DE SILCO',
+    tagline: 'Una gota basta para cambiar Zaun.',
+    text: 'El Shimmer es la droga morada que Silco reparte por las calles de Zaun. Creada por Singed, promete fuerza y velocidad y le cobra caro al cuerpo y a la mente de quien la usa. Cada frasco lleva el precio de una ciudad libre.',
+    stickersLabel: 'Sobre el Shimmer',
+    stickers: ['Adictivo', 'Creado por Singed', 'Distribuido por Silco'],
+    note: 'Advertencia: no lo intentes en casa.',
+  },
+  episodes: {
+    eyebrow: 'EPISODIOS',
+    heading: 'Nueve capítulos, tres actos',
+    description: 'Títulos originales de la temporada 1. Pasa el ratón para encender la tarjeta.',
+    acts: ['ACTO I', 'ACTO II', 'ACTO III'],
+  },
+  turntable: {
+    eyebrow: 'BANDA SONORA',
+    heading: 'Dale al play',
+    description: 'Haz clic en el disco o en el botón: la aguja baja y el disco empieza a girar.',
+    play: 'Reproducir',
+    stop: 'Parar',
+    flipToB: 'Dar vuelta al disco · Lado B',
+    flipToA: 'Volver al lado A',
+    side: 'LADO',
+    record: '{action} el disco, lado {side}',
+    noTrack: 'Canción aún no elegida',
+    credits:
+      'Las canciones suenan con el reproductor oficial de Spotify. Los derechos de las pistas pertenecen a sus autores y discográficas. Sin iniciar sesión en Spotify, el reproductor toca un adelanto de 30 segundos.',
+    playing: 'Sonando el lado {side}',
+    stopped: 'Disco parado, lado {side}',
+  },
+  cta: {
+    title: 'MIRA ARCANE',
+    tagline: 'Dos mundos, una chispa y ningún camino de vuelta.',
+    button: 'Ver en Netflix',
+  },
+  game: {
+    eyebrow: 'EL JUEGO',
+    heading: 'Arcane nació en League of Legends',
+    description: 'Piltover, Zaun y sus personajes vienen de Runeterra,\nel mundo del juego de Riot Games.',
+    text: 'League of Legends es un juego online gratuito de Riot Games, en el que dos equipos de cinco jugadores controlan campeones y se disputan el mapa. Jinx, Vi, Caitlyn, Jayce, Viktor y Ekko también son campeones jugables.',
+    stats: ['LANZAMIENTO', 'EQUIPOS', 'GRATIS'],
+    play: 'Jugar ahora',
+    runeterra: 'Conocer Runeterra',
+    panel: 'CAMPEONAS Y CAMPEONES DE ARCANE',
+    note: 'Silco y otros personajes de la serie no son campeones jugables.',
+  },
+  footer: {
+    tagline: 'Dos ciudades. Una chispa.',
+    repaint: 'Arcane (volver a pintar el grafiti)',
+    aboutHead: 'SOBRE ESTE PROYECTO',
+    about: 'Concepto de sitio fan para las temporadas de Arcane. Proyecto sin vínculo oficial.',
+    watchNetflix: 'Ver en Netflix',
+    playLeague: 'Jugar League of Legends',
+    nav: 'Pie de página',
+    seriesHead: 'SERIE',
+    synopsis: 'Sinopsis',
+    story: 'La historia',
+    worlds: 'Mundos',
+    game: 'El juego',
+    charactersHead: 'PERSONAJES',
+    episodesHead: 'EPISODIOS',
+    acts: ['Acto I', 'Acto II', 'Acto III'],
+    watchHead: 'VER',
+    playHead: 'JUGAR',
+    legal:
+      'Arcane y League of Legends son marcas de Riot Games. Serie producida por Fortiche y distribuida por Netflix. Las imágenes y los textos de este sitio son un concepto fan, sin fines comerciales.',
+    madeBy: 'Desarrollado por',
+    and: 'y',
+    biatriz: 'biatriz, portafolio de la diseñadora (se abre en una pestaña nueva)',
+    thalita: 'TT, sitio de Thalita Teles (se abre en una pestaña nueva)',
+  },
+};
+
+export const ui: Record<Lang, Dict> = { pt, en, es };
+
+export function t(lang: Lang): Dict {
+  return ui[lang] ?? pt;
+}
+
+/** Troca {n}, {side} etc. por valores. */
+export function fmt(text: string, vars: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+}
+
+/** Links externos que mudam de idioma. */
+export const LOCALE_LINKS: Record<Lang, { league: string; runeterra: string }> = {
+  pt: { league: 'https://www.leagueoflegends.com/pt-br/', runeterra: 'https://universe.leagueoflegends.com/pt_BR/' },
+  en: { league: 'https://www.leagueoflegends.com/en-us/', runeterra: 'https://universe.leagueoflegends.com/en_US/' },
+  es: { league: 'https://www.leagueoflegends.com/es-es/', runeterra: 'https://universe.leagueoflegends.com/es_ES/' },
+};

@@ -7,14 +7,20 @@ import vial from '../assets/misc/vial.png';
 import silco from '../assets/chars/silco.png';
 import smokeImg from '../assets/tex/smoke.png';
 import brickImg from '../assets/tex/brick.jpg';
+import { t, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).poison;
 const smoke = await bg(smokeImg, 1700);
 const brick = await bg(brickImg, 1600, 'jpeg');
-const stickers = [
-  { label: 'Viciante', color: 'var(--color-lime-500)', tilt: '3deg' },
-  { label: 'Criado por Singed', color: 'var(--color-pink-500)', tilt: '-2deg' },
-  { label: 'Distribuído por Silco', color: 'var(--color-lime-500)', tilt: '2deg' },
+const look = [
+  { color: 'var(--color-lime-500)', tilt: '3deg' },
+  { color: 'var(--color-pink-500)', tilt: '-2deg' },
+  { color: 'var(--color-lime-500)', tilt: '2deg' },
 ];
+const stickers = look.map((l, i) => ({ ...l, label: d.stickers[i] }));
 ---
 
 <section class="poison" data-theme="silco" aria-labelledby="poison-title" style={`--smoke:url(${smoke});--brick:url(${brick})`}>
@@ -54,21 +60,18 @@ const stickers = [
 
   <div class="poison__content wrap">
     <div class="inner" data-reveal>
-      <p class="t-label eyebrow">VENENO · SHIMMER</p>
-      <h2 class="title" id="poison-title">O VENENO DO SILCO</h2>
-      <p class="t-lead">Uma gota basta para mudar Zaun.</p>
-      <p class="t-body-lg">
-        O Shimmer é a droga roxa que Silco espalha pelas ruas de Zaun. Criada por Singed, promete força e velocidade e
-        cobra caro do corpo e da mente de quem usa. Cada frasco carrega o preço de uma cidade livre.
-      </p>
-      <ul class="stickers" aria-label="Sobre o Shimmer">
+      <p class="t-label eyebrow">{d.eyebrow}</p>
+      <h2 class="title" id="poison-title">{d.title}</h2>
+      <p class="t-lead">{d.tagline}</p>
+      <p class="t-body-lg">{d.text}</p>
+      <ul class="stickers" aria-label={d.stickersLabel}>
         {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
       </ul>
       <a class="silco-tile" href="#personagem-silco">
         <span class="frame"><Image src={silco} alt="" width={208} /></span>
         <span class="name">Silco</span>
       </a>
-      <p class="note">Sinal de alerta: não tente isso em casa.</p>
+      <p class="note">{d.note}</p>
     </div>
   </div>
 </section>

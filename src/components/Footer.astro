@@ -5,8 +5,15 @@ import wordmark from '../assets/misc/wordmark.png';
 import brickImg from '../assets/tex/brick.jpg';
 import { bg } from '../lib/images';
 import { LINKS } from '../lib/links';
+import { t, LOCALE_LINKS, type Lang } from '../i18n/ui';
 
-const characters = (await getCharacters());
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = t(lang).footer;
+const league = LOCALE_LINKS[lang].league;
+const characters = await getCharacters(lang);
 const brick = await bg(brickImg, 1600, 'jpeg');
 const drips = [
   { left: '2%', h: 118 },
@@ -38,56 +45,54 @@ const drips = [
 
   <div class="body wrap">
     <div class="brand">
-      <button class="wordmark" type="button" aria-label="Arcane (repintar o grafite)" data-spray>
+      <button class="wordmark" type="button" aria-label={f.repaint} data-spray>
         <Image src={wordmark} alt="Arcane" widths={[600, 1200]} sizes="(max-width: 700px) 90vw, 600px" />
         <span class="nozzle" aria-hidden="true"></span>
       </button>
-      <p class="t-lead tagline">Duas cidades. Uma faísca.</p>
+      <p class="t-lead tagline">{f.tagline}</p>
     </div>
 
     <hr />
 
     <div class="columns">
       <div class="about">
-        <p class="t-label head">SOBRE ESTE PROJETO</p>
-        <p class="t-body muted">Conceito de site de fã para as temporadas de Arcane. Projeto sem vínculo oficial.</p>
+        <p class="t-label head">{f.aboutHead}</p>
+        <p class="t-body muted">{f.about}</p>
         <div class="actions">
-          <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">Assistir na Netflix</a>
-          <a class="btn btn--secondary" href={LINKS.league} target="_blank" rel="noopener">Jogar League of Legends</a>
+          <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">{f.watchNetflix}</a>
+          <a class="btn btn--secondary" href={league} target="_blank" rel="noopener">{f.playLeague}</a>
         </div>
       </div>
-      <nav class="links" aria-label="Rodapé">
+      <nav class="links" aria-label={f.nav}>
         <div>
-          <p class="t-label head">SÉRIE</p>
+          <p class="t-label head">{f.seriesHead}</p>
           <ul>
-            <li><a href="#topo">Sinopse</a></li>
-            <li><a href="#serie">A história</a></li>
-            <li><a href="#mundos">Mundos</a></li>
-            <li><a href="#jogo">O jogo</a></li>
+            <li><a href="#topo">{f.synopsis}</a></li>
+            <li><a href="#serie">{f.story}</a></li>
+            <li><a href="#mundos">{f.worlds}</a></li>
+            <li><a href="#jogo">{f.game}</a></li>
           </ul>
         </div>
         <div>
-          <p class="t-label head">PERSONAGENS</p>
+          <p class="t-label head">{f.charactersHead}</p>
           <ul>
             {characters.map((c) => <li><a href={`#personagem-${c.id}`}>{c.name}</a></li>)}
           </ul>
         </div>
         <div>
-          <p class="t-label head">EPISÓDIOS</p>
+          <p class="t-label head">{f.episodesHead}</p>
           <ul>
-            <li><a href="#ato-1">Ato I</a></li>
-            <li><a href="#ato-2">Ato II</a></li>
-            <li><a href="#ato-3">Ato III</a></li>
+            {f.acts.map((label, i) => <li><a href={`#ato-${i + 1}`}>{label}</a></li>)}
           </ul>
         </div>
         <div>
-          <p class="t-label head">ASSISTIR</p>
+          <p class="t-label head">{f.watchHead}</p>
           <ul>
             <li><a href={LINKS.netflix} target="_blank" rel="noopener">Netflix</a></li>
           </ul>
-          <p class="t-label head head--gap">JOGAR</p>
+          <p class="t-label head head--gap">{f.playHead}</p>
           <ul>
-            <li><a href={LINKS.league} target="_blank" rel="noopener">League of Legends</a></li>
+            <li><a href={league} target="_blank" rel="noopener">League of Legends</a></li>
           </ul>
         </div>
       </nav>
@@ -96,28 +101,25 @@ const drips = [
     <hr />
 
     <div class="bottom">
-      <p class="legal">
-        Arcane e League of Legends são marcas da Riot Games. Série produzida pela Fortiche e distribuída pela Netflix.
-        Imagens e textos deste site são um conceito de fã, sem fins comerciais.
-      </p>
+      <p class="legal">{f.legal}</p>
       <p class="credit">
-        Desenvolvido por
+        {f.madeBy}
         <a
           class="sig"
           href="https://portfoliobiatriz.beatrizvieiradesigner.workers.dev/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="biatriz, portfólio da designer (abre em nova aba)"
+          aria-label={f.biatriz}
         >
           <img src="/img/svg/logo-biatriz.svg" alt="" width="100" height="24" />
         </a>
-        e
+        {f.and}
         <a
           class="sig sig--tt"
           href="https://telessthalita.com.br/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="TT, site da Thalita Teles (abre em nova aba)"
+          aria-label={f.thalita}
         >
           <img src="/img/svg/tt.svg" alt="" width="24" height="24" />
         </a>

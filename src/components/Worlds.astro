@@ -8,8 +8,14 @@ import zaun from '../assets/worlds/zaun.png';
 import noxus from '../assets/worlds/noxus.png';
 import paperImg from '../assets/tex/paper.jpg';
 import smokeImg from '../assets/tex/smoke.png';
+import { t, type Lang } from '../i18n/ui';
 
-const worlds = await getWorlds();
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).worlds;
+const worlds = await getWorlds(lang);
 const images = { piltover, zaun, noxus };
 const paper = await bg(paperImg, 1600, 'jpeg');
 const fog = await bg(smokeImg, 900);
@@ -20,25 +26,25 @@ const fog = await bg(smokeImg, 900);
   <div class="wrap">
     <SectionHeader
       id="mundos-title"
-      eyebrow="MUNDOS"
-      heading="Acima e abaixo da ponte"
-      description="Duas cidades coladas uma na outra e uma terceira batendo à porta. Luz, poder, fumaça e guerra: escolha por onde entrar."
+      eyebrow={d.eyebrow}
+      heading={d.heading}
+      description={d.description}
     />
     <ul class="cards">
       {
         worlds.map((w, i) => (
           <li class={`card card--${w.color}`} data-reveal data-reveal-delay={i * 0.12}>
-            <button class="card__media" type="button" aria-pressed="false" aria-label={`Entrar em ${w.name}`}>
+            <button class="card__media" type="button" aria-pressed="false" aria-label={`${d.enterLabel} ${w.name}`}>
               <Image src={images[w.id]} alt="" widths={[480, 900]} sizes="(max-width: 900px) 92vw, 30vw" class="card__img" />
               <img src={`/img/svg/portal-${w.id}.svg`} alt="" class="card__portal" width="360" height="360" />
               <span class="card__fog" />
               <span class="card__enter" aria-hidden="true">
                 <span class="t-h3">
-                  Entrando em
+                  {d.enter}
                   <br />
                   {w.name}
                 </span>
-                <span class="t-label-sm">CLIQUE PARA VOLTAR</span>
+                <span class="t-label-sm">{d.back}</span>
               </span>
             </button>
             <div class="card__body">
@@ -46,8 +52,8 @@ const fog = await bg(smokeImg, 900);
               <h3 class="t-h2">{w.name}</h3>
               <p class="t-body">{w.description}</p>
               <ul class="card__traits">
-                {w.traits.map((t) => (
-                  <li class="badge">{t}</li>
+                {w.traits.map((trait) => (
+                  <li class="badge">{trait}</li>
                 ))}
               </ul>
             </div>

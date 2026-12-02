@@ -2,40 +2,29 @@
 import SectionHeader from './SectionHeader.astro';
 import { bg } from '../lib/images';
 import concreteImg from '../assets/tex/concrete.jpg';
+import { t, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).story;
 const concrete = await bg(concreteImg, 1600, 'jpeg');
-const chapters = [
-  {
-    numeral: 'I',
-    color: 'var(--color-cyan-500)',
-    title: 'Os órfãos de Zaun',
-    text: 'Depois da revolta fracassada de Vander contra Piltover, Vi e Powder crescem entre becos, dívidas e promessas. Um roubo na cidade de cima parece pequeno, mas termina em tragédia e separa as irmãs.',
-    icon: 'graffiti-cloud',
-  },
-  {
-    numeral: 'II',
-    color: 'var(--color-pink-500)',
-    title: 'Duas cidades, dois destinos',
-    text: 'Anos depois, Vi reencontra uma Zaun dominada por Silco e uma irmã que agora responde por Jinx. Em Piltover, Jayce e Viktor transformam a hextech em progresso, política e promessa de cura.',
-    icon: 'graffiti-bolt',
-  },
-  {
-    numeral: 'III',
-    color: 'var(--color-lime-500)',
-    title: 'O preço do progresso',
-    text: 'Caitlyn cruza a ponte atrás da verdade. Alianças se rompem, a ciência cobra caro, o Shimmer corre solto e as duas cidades chegam ao limite do que conseguem suportar.',
-    icon: 'graffiti-cross',
-  },
+// Visual de cada capítulo; os textos vêm do dicionário do idioma
+const look = [
+  { numeral: 'I', color: 'var(--color-cyan-500)', icon: 'graffiti-cloud' },
+  { numeral: 'II', color: 'var(--color-pink-500)', icon: 'graffiti-bolt' },
+  { numeral: 'III', color: 'var(--color-lime-500)', icon: 'graffiti-cross' },
 ];
+const chapters = look.map((l, i) => ({ ...l, ...d.chapters[i] }));
 ---
 
 <section class="story" id="serie" aria-labelledby="serie-title" style={`--concrete:url(${concrete})`}>
   <div class="wrap">
     <SectionHeader
       id="serie-title"
-      eyebrow="A HISTÓRIA"
-      heading="Uma ponte, duas cidades, uma faísca"
-      description="Três atos de uma guerra que começou com uma criança, um cristal e uma explosão. Sem spoilers do final."
+      eyebrow={d.eyebrow}
+      heading={d.heading}
+      description={d.description}
     />
     <ol class="chapters">
       {
@@ -45,7 +34,7 @@ const chapters = [
               {c.numeral}
             </span>
             <div class="content">
-              <p class="t-label act">ATO {c.numeral}</p>
+              <p class="t-label act">{d.act} {c.numeral}</p>
               <h3 class="t-h3">{c.title}</h3>
               <p class="t-body-lg">{c.text}</p>
             </div>

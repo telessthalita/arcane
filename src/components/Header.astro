@@ -1,19 +1,26 @@
 ---
 import { LINKS } from '../lib/links';
+import { LANGS, LANG_META, t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
 
 const nav = [
-  { href: '#serie', label: 'Série' },
-  { href: '#personagens', label: 'Personagens' },
-  { href: '#episodios', label: 'Episódios' },
-  { href: '#mundos', label: 'Mundos' },
-  { href: '#jogo', label: 'O Jogo' },
+  { href: '#serie', label: d.nav.series },
+  { href: '#personagens', label: d.nav.characters },
+  { href: '#episodios', label: d.nav.episodes },
+  { href: '#mundos', label: d.nav.worlds },
+  { href: '#jogo', label: d.nav.game },
 ];
 ---
 
-<header class="site-header" data-header>
-  <a href="#topo" class="logo" aria-label="Arcane, voltar ao topo">ARCANE</a>
+<header class="site-header" data-header data-open-label={d.nav.openMenu} data-close-label={d.nav.closeMenu}>
+  <a href="#topo" class="logo" aria-label={d.nav.home}>ARCANE</a>
 
-  <nav aria-label="Principal">
+  <nav aria-label={d.nav.label}>
     <ul class="links" id="menu-links">
       {
         nav.map((item) => (
@@ -28,12 +35,41 @@ const nav = [
   </nav>
 
   <div class="actions">
-    <span class="lang" title="Por enquanto o site só existe em português">
-      <img src="/img/svg/icon-globe.svg" alt="" width="20" height="20" />
-      <span aria-label="Idioma: português">PT</span>
-    </span>
-    <a class="cta" href={LINKS.netflix} target="_blank" rel="noopener">Assistir</a>
-    <button class="burger" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu">
+    {/* Seletor de idioma (Navigation/Language Switcher do Figma): abre no hover ou no clique */}
+    <div class="lang" data-lang-switcher>
+      <button
+        class="lang__btn"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="lang-menu"
+        aria-label={`${d.nav.language}: ${LANG_META[lang].label}`}
+      >
+        <img src="/img/svg/icon-globe.svg" alt="" width="20" height="20" />
+        <span>{LANG_META[lang].code}</span>
+        <img class="lang__chevron" src="/img/svg/icon-chevron.svg" alt="" width="12" height="12" />
+      </button>
+      <ul class="lang__menu" id="lang-menu" hidden>
+        {
+          LANGS.map((l) => (
+            <li>
+              <a
+                href={LANG_META[l].path}
+                hreflang={LANG_META[l].htmlLang}
+                lang={LANG_META[l].htmlLang}
+                aria-current={l === lang ? 'true' : undefined}
+                data-lang-link
+              >
+                <span class="lang__code">{LANG_META[l].code}</span>
+                {LANG_META[l].label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a class="cta" href={LINKS.netflix} target="_blank" rel="noopener">{d.nav.watch}</a>
+    <button class="burger" aria-expanded="false" aria-controls="menu-links" aria-label={d.nav.openMenu}>
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -52,11 +88,63 @@ const nav = [
   const setOpen = (open: boolean) => {
     header.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    burger.setAttribute('aria-label', (open ? header.dataset.closeLabel : header.dataset.openLabel) ?? '');
   };
   burger.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
   header.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+
+  // Seletor de idioma: abre ao passar o mouse ou ao clicar; fecha 100 ms depois de sair
+  // (como no protótipo do Figma), com Esc ou clicando fora. Setas navegam entre as opções.
+  const sw = header.querySelector<HTMLElement>('[data-lang-switcher]')!;
+  const btn = sw.querySelector<HTMLButtonElement>('.lang__btn')!;
+  const menu = sw.querySelector<HTMLUListElement>('.lang__menu')!;
+  const items = [...menu.querySelectorAll<HTMLAnchorElement>('a')];
+  let closeTimer = 0;
+  const setLang = (open: boolean) => {
+    window.clearTimeout(closeTimer);
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    sw.classList.toggle('is-open', open);
+  };
+  btn.addEventListener('click', () => setLang(btn.getAttribute('aria-expanded') !== 'true'));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setLang(true);
+      items[0]?.focus();
+    }
+  });
+  menu.addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') items[(i + 1) % items.length]?.focus();
+    else if (e.key === 'ArrowUp') items[(i - 1 + items.length) % items.length]?.focus();
+    else return;
+    e.preventDefault();
+  });
+  if (window.matchMedia('(hover: hover)').matches) {
+    sw.addEventListener('mouseenter', () => setLang(true));
+    sw.addEventListener('mouseleave', () => {
+      closeTimer = window.setTimeout(() => setLang(false), 100);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!sw.contains(e.target as Node)) setLang(false);
+  });
+  // Mantém a seção onde a pessoa estava ao trocar de idioma (#episodios etc.)
+  items.forEach((a) =>
+    a.addEventListener('click', () => {
+      if (window.location.hash) a.href = a.pathname + window.location.hash;
+    }),
+  );
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    setOpen(false);
+    if (!menu.hidden) {
+      setLang(false);
+      btn.focus();
+    }
+  });
 </script>
 
 <style>
@@ -124,7 +212,18 @@ const nav = [
     align-items: center;
     gap: var(--spacing-sm);
   }
+  /* Seletor de idioma */
   .lang {
+    position: relative;
+  }
+  /* Zona invisível entre o botão e o menu, para o hover não "cair" no meio do caminho */
+  .lang::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 12px;
+  }
+  .lang__btn {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
@@ -135,6 +234,59 @@ const nav = [
     background: var(--color-bg-raised);
     font: 700 14px/16px var(--font-body);
     letter-spacing: 0.12em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .lang__chevron {
+    transition: rotate 0.2s;
+  }
+  .lang.is-open .lang__btn {
+    border-color: var(--color-brand-brass);
+    box-shadow: 0 0 14px rgb(201 162 75 / 0.45);
+  }
+  .lang.is-open .lang__chevron {
+    rotate: 180deg;
+  }
+  .lang__menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    z-index: 60;
+    min-width: 184px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    border: 1.5px solid var(--color-brand-brass);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-raised);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+  .lang__menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font: 400 15px/20px var(--font-body);
+    color: var(--color-text-secondary);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .lang__menu a:hover,
+  .lang__menu a:focus-visible {
+    background: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+  }
+  .lang__menu a[aria-current='true'] {
+    color: var(--color-brand-brass-soft);
+  }
+  .lang__menu a[aria-current='true']::after {
+    content: '✓';
+    margin-left: auto;
+  }
+  .lang__code {
+    width: 24px;
+    font: 700 12px/16px var(--font-body);
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
   }
   .cta {
     display: inline-flex;
@@ -189,8 +341,17 @@ const nav = [
     .links {
       gap: var(--spacing-lg);
     }
-    .lang {
+    .lang__btn {
+      padding-inline: var(--spacing-sm);
+    }
+  }
+  /* Celular pequeno: o seletor continua, o "Assistir" sai (já existe no hero) */
+  @media (max-width: 560px) {
+    .cta {
       display: none;
+    }
+    .lang__btn {
+      height: 44px;
     }
   }
 

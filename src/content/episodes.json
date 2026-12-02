@@ -1,11 +1,92 @@
 [
-  { "id": "01", "act": 1, "title": "Welcome to the Playground", "summary": "Quatro jovens de Zaun cruzam para Piltover em um roubo que dá muito errado." },
-  { "id": "02", "act": 1, "title": "Some Mysteries Are Better Left Unsolved", "summary": "As consequências da noite chegam às ruas e testam a lealdade de quem restou." },
-  { "id": "03", "act": 1, "title": "The Base Violence Necessary for Change", "summary": "O preço da violência cobra seu valor de Vi, de Jinx e de Zaun inteira." },
-  { "id": "04", "act": 2, "title": "Happy Progress Day!", "summary": "Piltover celebra o progresso. Nas sombras, a tensão entre as duas cidades cresce." },
-  { "id": "05", "act": 2, "title": "Everybody Wants to Be My Enemy", "summary": "Alianças improváveis surgem enquanto cada lado descobre quem é o verdadeiro inimigo." },
-  { "id": "06", "act": 2, "title": "When These Walls Come Tumbling Down", "summary": "Segredos vêm à tona e as muralhas entre Piltover e Zaun começam a ruir." },
-  { "id": "07", "act": 3, "title": "The Boy Savior", "summary": "Uma figura inesperada muda o rumo da guerra silenciosa entre as cidades." },
-  { "id": "08", "act": 3, "title": "Oil and Water", "summary": "Ciência e poder se chocam, e ninguém sai da mesa de negociação intacto." },
-  { "id": "09", "act": 3, "title": "The Monster You Created", "summary": "O passado cobra tudo de uma vez, e o que nasce do caos nunca mais será o mesmo." }
+  {
+    "id": "01",
+    "act": 1,
+    "title": "Welcome to the Playground",
+    "summary": {
+      "pt": "Quatro jovens de Zaun cruzam para Piltover em um roubo que dá muito errado.",
+      "en": "Four young people from Zaun cross into Piltover for a heist that goes very wrong.",
+      "es": "Cuatro jóvenes de Zaun cruzan a Piltover para un robo que sale muy mal."
+    }
+  },
+  {
+    "id": "02",
+    "act": 1,
+    "title": "Some Mysteries Are Better Left Unsolved",
+    "summary": {
+      "pt": "As consequências da noite chegam às ruas e testam a lealdade de quem restou.",
+      "en": "The fallout of that night hits the streets and tests the loyalty of those who are left.",
+      "es": "Las consecuencias de esa noche llegan a las calles y ponen a prueba la lealtad de quienes quedan."
+    }
+  },
+  {
+    "id": "03",
+    "act": 1,
+    "title": "The Base Violence Necessary for Change",
+    "summary": {
+      "pt": "O preço da violência cobra seu valor de Vi, de Jinx e de Zaun inteira.",
+      "en": "The price of violence comes due for Vi, for Jinx and for all of Zaun.",
+      "es": "El precio de la violencia se cobra en Vi, en Jinx y en todo Zaun."
+    }
+  },
+  {
+    "id": "04",
+    "act": 2,
+    "title": "Happy Progress Day!",
+    "summary": {
+      "pt": "Piltover celebra o progresso. Nas sombras, a tensão entre as duas cidades cresce.",
+      "en": "Piltover celebrates progress. In the shadows, tension between the two cities grows.",
+      "es": "Piltover celebra el progreso. En las sombras, crece la tensión entre las dos ciudades."
+    }
+  },
+  {
+    "id": "05",
+    "act": 2,
+    "title": "Everybody Wants to Be My Enemy",
+    "summary": {
+      "pt": "Alianças improváveis surgem enquanto cada lado descobre quem é o verdadeiro inimigo.",
+      "en": "Unlikely alliances form as each side figures out who the real enemy is.",
+      "es": "Surgen alianzas improbables mientras cada bando descubre quién es el verdadero enemigo."
+    }
+  },
+  {
+    "id": "06",
+    "act": 2,
+    "title": "When These Walls Come Tumbling Down",
+    "summary": {
+      "pt": "Segredos vêm à tona e as muralhas entre Piltover e Zaun começam a ruir.",
+      "en": "Secrets come out and the walls between Piltover and Zaun start to crumble.",
+      "es": "Salen a la luz secretos y las murallas entre Piltover y Zaun empiezan a caer."
+    }
+  },
+  {
+    "id": "07",
+    "act": 3,
+    "title": "The Boy Savior",
+    "summary": {
+      "pt": "Uma figura inesperada muda o rumo da guerra silenciosa entre as cidades.",
+      "en": "An unexpected figure changes the course of the silent war between the cities.",
+      "es": "Una figura inesperada cambia el rumbo de la guerra silenciosa entre las ciudades."
+    }
+  },
+  {
+    "id": "08",
+    "act": 3,
+    "title": "Oil and Water",
+    "summary": {
+      "pt": "Ciência e poder se chocam, e ninguém sai da mesa de negociação intacto.",
+      "en": "Science and power collide, and no one leaves the negotiating table unscathed.",
+      "es": "La ciencia y el poder chocan, y nadie sale intacto de la mesa de negociación."
+    }
+  },
+  {
+    "id": "09",
+    "act": 3,
+    "title": "The Monster You Created",
+    "summary": {
+      "pt": "O passado cobra tudo de uma vez, e o que nasce do caos nunca mais será o mesmo.",
+      "en": "The past comes to collect all at once, and what is born from chaos will never be the same.",
+      "es": "El pasado lo cobra todo de una vez, y lo que nace del caos nunca volverá a ser igual."
+    }
+  }
 ]

@@ -1,13 +1,14 @@
 ---
 // Barras de "diagnóstico (não oficial)". O valor é dado (0 a 100), não largura fixa.
 interface Props {
+  title: string;
   bars: { label: string; value: number; color: string }[];
 }
-const { bars } = Astro.props;
+const { title, bars } = Astro.props;
 ---
 
 <div class="diagnosis">
-  <p class="t-label-sm title">DIAGNÓSTICO (NÃO OFICIAL)</p>
+  <p class="t-label-sm title">{title}</p>
   <ul>
     {
       bars.map((b) => (

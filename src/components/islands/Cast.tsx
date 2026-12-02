@@ -14,7 +14,7 @@ export type CastMember = {
   portrait: ResponsiveImage;
 };
 
-export default function Cast({ members }: { members: CastMember[] }) {
+export default function Cast({ members, text }: { members: CastMember[]; text: { eyebrow: string; tabs: string } }) {
   const [active, setActive] = useState(0);
   const tabsRef = useRef<HTMLDivElement>(null);
   const m = members[active];
@@ -50,8 +50,8 @@ export default function Cast({ members }: { members: CastMember[] }) {
   return (
     <div className="cast" data-theme={m.id}>
       <div className="cast__text">
-        <p className="t-label cast__eyebrow">ELENCO · {m.name.toUpperCase()}</p>
-        <div className="cast__tabs" role="tablist" aria-label="Escolha um personagem" ref={tabsRef} onKeyDown={onKeyDown}>
+        <p className="t-label cast__eyebrow">{text.eyebrow} · {m.name.toUpperCase()}</p>
+        <div className="cast__tabs" role="tablist" aria-label={text.tabs} ref={tabsRef} onKeyDown={onKeyDown}>
           {members.map((x, i) => (
             <button
               key={x.id}

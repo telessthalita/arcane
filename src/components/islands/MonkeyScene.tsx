@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { MonkeySynth } from '../../lib/synth';
 import { useStageScale } from './useStageScale';
+import { fmt, type Dict } from '../../i18n/ui';
 import './MonkeyScene.css';
 
 export type MonkeyFrames = {
@@ -20,7 +21,7 @@ export type MonkeyFrames = {
   burst2: string;
   remains: string;
 };
-type Props = { frames: MonkeyFrames; brick: string };
+type Props = { frames: MonkeyFrames; brick: string; text: Dict['monkey'] };
 
 const W = 1440;
 const START_X = 105; // posição do macaco no Idle
@@ -30,8 +31,6 @@ const WALK_FRAMES = [57, 91, 126, 161, 196, 230, 265];
 const TILT = 7; // o macaco balança ±7° a cada passo
 const FRAME_S = 0.12; // duração de cada quadro (Smart Animate curto)
 
-const DEFAULT_TEXT = 'Aperte iniciar e conte as batidas: três pratos, um estouro.';
-const BOOM_TEXT = 'BOOM. Era isso que ela queria te mostrar.';
 
 // Onde as peças do estouro terminam (Step=Burst do Figma): [left, top, size]
 const STARS_END: [number, number, number][] = [
@@ -45,7 +44,7 @@ const STARS_END: [number, number, number][] = [
   [1220, 60, 109],
 ];
 
-export default function MonkeyScene({ frames, brick }: Props) {
+export default function MonkeyScene({ frames, brick, text: t }: Props) {
   const { ref: frameRef, scale } = useStageScale(W);
   const stageRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -55,7 +54,7 @@ export default function MonkeyScene({ frames, brick }: Props) {
   const rafRef = useRef(0);
   const [state, setState] = useState<'idle' | 'running' | 'done'>('idle');
   const [claps, setClaps] = useState(0);
-  const [text, setText] = useState(DEFAULT_TEXT);
+  const [text, setText] = useState(t.intro);
   const [muted, setMuted] = useState(false);
   const [boom, setBoom] = useState(false);
 
@@ -123,7 +122,7 @@ export default function MonkeyScene({ frames, brick }: Props) {
     gsap.set(q('.fx'), { clearProps: 'all' });
     setImage(frames.idle);
     setClaps(0);
-    setText(DEFAULT_TEXT);
+    setText(t.intro);
     setBoom(false);
   };
 
@@ -176,7 +175,7 @@ export default function MonkeyScene({ frames, brick }: Props) {
         setImage(frames.hit);
         synth.cymbal();
         setClaps(i + 1);
-        setText(`Batida ${i + 1} de 3...`);
+        setText(fmt(t.beat, { n: i + 1 }));
       });
       tl.to(spark, { opacity: 1, scale: 1, rotation: 25, duration: d(0.12), ease: 'back.out(3)' });
       tl.to(spark, { opacity: 0, scale: 1.4, duration: d(0.3), ease: 'power2.in' }, `+=${d(0.12)}`);
@@ -194,7 +193,7 @@ export default function MonkeyScene({ frames, brick }: Props) {
     tl.call(() => {
       synth.boom();
       setImage(frames.burst);
-      setText(BOOM_TEXT);
+      setText(t.boom);
       // O flash da página usa o relógio real: nunca fica preso cobrindo o site
       setBoom(true);
       window.setTimeout(() => setBoom(false), 220);
@@ -265,26 +264,26 @@ export default function MonkeyScene({ frames, brick }: Props) {
         </div>
 
         <div className="monkey__ui">
-          <h2 className="monkey__title">O MACAQUINHO DA JINX</h2>
+          <h2 className="monkey__title">{t.title}</h2>
           <p className="t-body-lg monkey__sub" aria-live="polite">
             {text}
           </p>
-          <ol className="dots" aria-label={`${claps} de 3 batidas`}>
+          <ol className="dots" aria-label={fmt(t.beats, { n: claps })}>
             {[1, 2, 3].map((n) => (
               <li key={n} className={claps >= n ? 'is-on' : ''} />
             ))}
           </ol>
           <div className="monkey__controls">
             <button className="btn btn--primary" onClick={start} disabled={state === 'running'}>
-              {state === 'done' ? 'Reiniciar' : 'Iniciar'}
+              {state === 'done' ? t.restart : t.start}
             </button>
             <button className="sound" onClick={() => setMuted((m) => !m)} aria-pressed={!muted}>
-              {muted ? 'Som desligado' : 'Som ligado'}
+              {muted ? t.soundOff : t.soundOn}
             </button>
           </div>
         </div>
       </div>
-      <p className="monkey__hint">Clique em “Iniciar”. No estouro, o neon toma a página inteira.</p>
+      <p className="monkey__hint">{t.hint}</p>
       <div className={`page-boom${boom ? ' is-on' : ''}`} aria-hidden="true" />
     </div>
   );

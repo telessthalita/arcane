@@ -6,35 +6,39 @@ import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/700.css';
 import '@fontsource/permanent-marker/400.css';
 import '../styles/global.css';
+import { LANGS, LANG_META, t, type Lang } from '../i18n/ui';
 
 interface Props {
-  title?: string;
-  description?: string;
+  lang: Lang;
 }
 
-const {
-  title = 'Arcane · Duas cidades, uma faísca',
-  description = 'Site de fã de Arcane: Piltover, Zaun, Jinx, Vi e os nove episódios da primeira temporada. Projeto sem vínculo oficial.',
-} = Astro.props;
+const { lang } = Astro.props;
+const d = t(lang);
+const site = Astro.site ?? new URL('https://arcane-q9qb.onrender.com');
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={LANG_META[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{d.meta.title}</title>
+    <meta name="description" content={d.meta.description} />
     <meta name="theme-color" content="#05060f" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={d.meta.title} />
+    <meta property="og:description" content={d.meta.description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={LANG_META[lang].htmlLang.replace('-', '_')} />
+    <link rel="canonical" href={new URL(LANG_META[lang].path, site)} />
+    {/* Avisa os buscadores que existem as três versões da página */}
+    {LANGS.map((l) => <link rel="alternate" hreflang={LANG_META[l].htmlLang} href={new URL(LANG_META[l].path, site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Marca que o JS está ativo: só assim os elementos começam escondidos para a animação de entrada -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip" href="#conteudo">{d.skip}</a>
     <slot />
     <script>
       import { initMotion } from '../scripts/motion';

@@ -3,15 +3,21 @@ import { Image } from 'astro:assets';
 import { getCharacters } from '../lib/content';
 import SectionHeader from './SectionHeader.astro';
 import { portraits, bg } from '../lib/images';
-import { LINKS } from '../lib/links';
 import paperImg from '../assets/tex/paper.jpg';
+import { t, LOCALE_LINKS, type Lang } from '../i18n/ui';
 
-const champions = (await getCharacters()).filter((c) => c.champion);
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang).game;
+const links = LOCALE_LINKS[lang];
+const champions = (await getCharacters(lang)).filter((c) => c.champion);
 const paper = await bg(paperImg, 1600, 'jpeg');
 const stats = [
-  { value: '2009', label: 'LANÇAMENTO' },
-  { value: '5×5', label: 'EQUIPES' },
-  { value: 'F2P', label: 'GRATUITO' },
+  { value: '2009', label: d.stats[0] },
+  { value: '5×5', label: d.stats[1] },
+  { value: 'F2P', label: d.stats[2] },
 ];
 ---
 
@@ -20,16 +26,13 @@ const stats = [
   <div class="wrap">
     <SectionHeader
       id="jogo-title"
-      eyebrow="O JOGO"
-      heading="Arcane nasceu em League of Legends"
-      description={'Piltover, Zaun e seus personagens vêm de Runeterra,\no mundo do jogo da Riot Games.'}
+      eyebrow={d.eyebrow}
+      heading={d.heading}
+      description={d.description}
     />
     <div class="content">
       <div class="info" data-reveal>
-        <p class="t-body-lg">
-          League of Legends é um jogo online gratuito da Riot Games, em que duas equipes de cinco jogadores controlam
-          campeões e disputam o mapa. Jinx, Vi, Caitlyn, Jayce, Viktor e Ekko também são campeões jogáveis.
-        </p>
+        <p class="t-body-lg">{d.text}</p>
         <dl class="stats">
           {
             stats.map((s) => (
@@ -41,13 +44,13 @@ const stats = [
           }
         </dl>
         <div class="actions">
-          <a class="btn btn--primary" href={LINKS.league} target="_blank" rel="noopener">Jogar agora</a>
-          <a class="btn btn--secondary" href={LINKS.runeterra} target="_blank" rel="noopener">Conhecer Runeterra</a>
+          <a class="btn btn--primary" href={links.league} target="_blank" rel="noopener">{d.play}</a>
+          <a class="btn btn--secondary" href={links.runeterra} target="_blank" rel="noopener">{d.runeterra}</a>
         </div>
       </div>
 
       <div class="panel" data-reveal data-reveal-delay="0.15">
-        <p class="t-label panel__title">CAMPEÃS E CAMPEÕES DE ARCANE</p>
+        <p class="t-label panel__title">{d.panel}</p>
         <img src="/img/svg/divider-brass.svg" alt="" width="320" height="24" class="panel__divider" />
         <ul class="tiles">
           {
@@ -63,7 +66,7 @@ const stats = [
             ))
           }
         </ul>
-        <p class="note">Silco e outros personagens da série não são campeões jogáveis.</p>
+        <p class="note">{d.note}</p>
       </div>
     </div>
   </div>

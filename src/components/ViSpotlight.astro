@@ -4,14 +4,21 @@ import Diagnosis from './Diagnosis.astro';
 import { bg } from '../lib/images';
 import vi from '../assets/chars/vi.png';
 import halftoneImg from '../assets/tex/halftone.jpg';
+import { t, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+const all = t(Astro.props.lang);
+const d = all.vi;
 const halftone = await bg(halftoneImg, 1600, 'jpeg');
-const stickers = [
-  { label: 'Leal', color: 'var(--color-pink-500)', tilt: '2deg' },
-  { label: 'Teimosa', color: 'var(--color-lime-500)', tilt: '-3deg' },
-  { label: 'Protetora', color: 'var(--color-cyan-500)', tilt: '3deg' },
-  { label: 'Direta', color: 'var(--color-pink-500)', tilt: '-2deg' },
+const look = [
+  { color: 'var(--color-pink-500)', tilt: '2deg' },
+  { color: 'var(--color-lime-500)', tilt: '-3deg' },
+  { color: 'var(--color-cyan-500)', tilt: '3deg' },
+  { color: 'var(--color-pink-500)', tilt: '-2deg' },
 ];
+const stickers = look.map((l, i) => ({ ...l, label: d.stickers[i] }));
 ---
 
 <section class="spot" data-theme="vi" aria-labelledby="vi-name" style={`--halftone:url(${halftone})`}>
@@ -29,23 +36,21 @@ const stickers = [
   <div class="content">
     <h2 class="name" id="vi-name" data-reveal>VI</h2>
     <div class="inner" data-reveal>
-      <p class="t-label eyebrow">CAMPEÃ · ZAUN → PILTOVER</p>
-      <p class="t-lead">Punhos primeiro, perguntas depois.</p>
-      <p class="t-body-lg">
-        Irmã mais velha de Powder, aprendeu cedo que proteger alguém custa caro. Dura, leal e teimosa, ela troca as ruas
-        de Zaun por Piltover para recuperar a única família que lhe restou.
-      </p>
-      <ul class="stickers" aria-label="Traços">
+      <p class="t-label eyebrow">{d.eyebrow}</p>
+      <p class="t-lead">{d.tagline}</p>
+      <p class="t-body-lg">{d.bio}</p>
+      <ul class="stickers" aria-label={all.traitsLabel}>
         {stickers.map((s) => <li class="sticker" style={`background:${s.color};--tilt:${s.tilt}`}>{s.label}</li>)}
       </ul>
       <Diagnosis
+        title={all.diagnosis}
         bars={[
-          { label: 'Força', value: 95, color: 'var(--color-pink-500)' },
-          { label: 'Lealdade', value: 100, color: 'var(--color-cyan-500)' },
-          { label: 'Paciência', value: 30, color: 'var(--color-lime-500)' },
+          { label: d.bars[0], value: 95, color: 'var(--color-pink-500)' },
+          { label: d.bars[1], value: 100, color: 'var(--color-cyan-500)' },
+          { label: d.bars[2], value: 30, color: 'var(--color-lime-500)' },
         ]}
       />
-      <a class="btn btn--primary" href="#personagem-vi">Conhecer a Vi</a>
+      <a class="btn btn--primary" href="#personagem-vi">{d.cta}</a>
     </div>
   </div>
 </section>

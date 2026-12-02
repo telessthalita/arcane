@@ -1,0 +1,202 @@
+---
+// A página inteira, num idioma. As rotas /, /en/ e /es/ só escolhem o idioma e renderizam isto.
+// As seções estáticas viram HTML puro; só as "ilhas" (client:*) mandam JS.
+import { getCharacters, getTracks } from '../lib/content';
+import { t, type Lang } from '../i18n/ui';
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Tape from './Tape.astro';
+import Worlds from './Worlds.astro';
+import Story from './Story.astro';
+import JinxSpotlight from './JinxSpotlight.astro';
+import ViSpotlight from './ViSpotlight.astro';
+import SectionHeader from './SectionHeader.astro';
+import SilcoPoison from './SilcoPoison.astro';
+import Episodes from './Episodes.astro';
+import Cta from './Cta.astro';
+import Game from './Game.astro';
+import Footer from './Footer.astro';
+import Hero from './islands/Hero';
+import MonkeyScene from './islands/MonkeyScene';
+import Cast from './islands/Cast';
+import Turntable from './islands/Turntable';
+import { portraits, responsive, bg } from '../lib/images';
+import smokeImg from '../assets/tex/smoke.png';
+import brickImg from '../assets/tex/brick.jpg';
+import concreteImg from '../assets/tex/concrete.jpg';
+import paperImg from '../assets/tex/paper.jpg';
+import artNouveauImg from '../assets/tex/art-nouveau.png';
+import monkeyIdle from '../assets/misc/monkey-idle.png';
+import monkeyWalk from '../assets/misc/monkey-walk.png';
+import monkeyClose from '../assets/misc/monkey-close.png';
+import monkeyHit from '../assets/misc/monkey-hit.png';
+import monkeyShatter1 from '../assets/misc/monkey-shatter1.png';
+import monkeyShatter2 from '../assets/misc/monkey-shatter2.png';
+import monkeyBurst from '../assets/misc/monkey-burst.png';
+import monkeyBurst2 from '../assets/misc/monkey-burst2.png';
+import monkeyRemains from '../assets/misc/monkey-remains.png';
+import discImg from '../assets/misc/disc.png';
+import discBImg from '../assets/misc/disc-b.png';
+import sheenImg from '../assets/misc/sheen.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+
+const characters = await getCharacters(lang);
+const tracks = await getTracks();
+
+// Dados prontos para as ilhas: textos já no idioma + URLs de imagem já otimizadas
+const heroCharacters = await Promise.all(
+  characters.map(async (c) => ({
+    id: c.id,
+    name: c.name,
+    city: c.city,
+    role: c.role,
+    bio: c.bio,
+    act: `${d.hero.act} · ${String(c.order).padStart(2, '0')} / ${String(characters.length).padStart(2, '0')}`,
+    portrait: await responsive(portraits[c.id], [480, 800, 1280]),
+    tile: await bg(portraits[c.id], 208),
+  })),
+);
+const castMembers = await Promise.all(
+  characters
+    .filter((c) => c.inCast)
+    .map(async (c) => ({
+      id: c.id,
+      name: c.name,
+      role: c.role,
+      tagline: c.tagline,
+      bio: c.bio,
+      traits: c.traits,
+      portrait: await responsive(portraits[c.id], [480, 960]),
+    })),
+);
+
+const smoke = await bg(smokeImg, 1600);
+const brick = await bg(brickImg, 1600, 'jpeg');
+const concrete = await bg(concreteImg, 1600, 'jpeg');
+const paper = await bg(paperImg, 1600, 'jpeg');
+const artNouveau = await bg(artNouveauImg, 512);
+// Quadros do macaquinho (um por passo do protótipo do Figma)
+const monkeyFrames = {
+  idle: await bg(monkeyIdle, 576),
+  walk: await bg(monkeyWalk, 576),
+  close: await bg(monkeyClose, 576),
+  hit: await bg(monkeyHit, 576),
+  shatter1: await bg(monkeyShatter1, 576),
+  shatter2: await bg(monkeyShatter2, 576),
+  burst: await bg(monkeyBurst, 834),
+  burst2: await bg(monkeyBurst2, 834),
+  remains: await bg(monkeyRemains, 834),
+};
+const disc = await bg(discImg, 1136);
+const discB = await bg(discBImg, 1136);
+const sheen = await bg(sheenImg, 1040);
+---
+
+<Layout lang={lang}>
+  <Header lang={lang} />
+  <main>
+    <Hero client:load characters={heroCharacters} smoke={smoke} brick={brick} text={d.hero} />
+    <Tape lang={lang} />
+    <Worlds lang={lang} />
+    <Story lang={lang} />
+    <JinxSpotlight lang={lang} />
+
+    <section class="monkey-section" aria-label={d.monkey.label} style={`--concrete:url(${concrete})`}>
+      <div class="wrap">
+        <MonkeyScene client:visible frames={monkeyFrames} brick={brick} text={d.monkey} />
+      </div>
+    </section>
+
+    <ViSpotlight lang={lang} />
+
+    <section class="cast-section" id="personagens" aria-labelledby="elenco-title">
+      <div class="wrap">
+        <p class="t-label cast-eyebrow">{d.cast.eyebrow}</p>
+        <h2 class="t-h2" id="elenco-title">{d.cast.heading}</h2>
+        <Cast client:visible members={castMembers} text={{ eyebrow: d.cast.eyebrow, tabs: d.cast.tabs }} />
+      </div>
+    </section>
+
+    <SilcoPoison lang={lang} />
+    <Episodes lang={lang} />
+
+    <section class="turntable-section" aria-labelledby="trilha-title" style={`--paper:url(${paper});--art:url(${artNouveau})`}>
+      <div class="wrap">
+        <SectionHeader
+          id="trilha-title"
+          eyebrow={d.turntable.eyebrow}
+          heading={d.turntable.heading}
+          description={d.turntable.description}
+        />
+        <Turntable client:visible disc={disc} discB={discB} sheen={sheen} tracks={tracks} text={d.turntable} />
+      </div>
+    </section>
+
+    <Cta lang={lang} />
+    <Game lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style>
+  .monkey-section {
+    position: relative;
+    padding-block: var(--spacing-3xl);
+    background: var(--color-bg-page);
+  }
+  .monkey-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--concrete) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.2;
+  }
+  .monkey-section .wrap { position: relative; }
+
+  .cast-section {
+    padding-block: 72px var(--spacing-3xl);
+    background: var(--color-bg-raised);
+    overflow-x: clip;
+  }
+  .cast-section .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  .cast-eyebrow { color: var(--color-brand-brass); }
+  .cast-section h2 { margin-bottom: var(--spacing-xl); }
+
+  .turntable-section {
+    position: relative;
+    padding-block: var(--section-y);
+    background: var(--color-bg-page);
+  }
+  .turntable-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--art) top left / 35px 35px;
+    opacity: 0.05;
+  }
+  .turntable-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--paper) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.05;
+  }
+  .turntable-section .wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+  }
+</style>

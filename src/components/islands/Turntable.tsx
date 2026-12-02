@@ -5,10 +5,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadSpotifyApi, type SpotifyController } from '../../lib/spotify';
 import { useStageScale } from './useStageScale';
+import { fmt, type Dict } from '../../i18n/ui';
 import './Turntable.css';
 
 export type Track = { id: string; side: 'A' | 'B'; title: string; artist: string; spotifyUri: string };
-type Props = { disc: string; discB: string; sheen: string; tracks: Track[] };
+type Props = { disc: string; discB: string; sheen: string; tracks: Track[]; text: Dict['turntable'] };
 
 const W = 1440;
 const RIVETS = Array.from({ length: 28 }, (_, i) => {
@@ -16,7 +17,7 @@ const RIVETS = Array.from({ length: 28 }, (_, i) => {
   return { left: 620 + Math.cos(a) * 262 - 4.5, top: 370 + Math.sin(a) * 262 - 4.5 };
 });
 
-export default function Turntable({ disc, discB, sheen, tracks }: Props) {
+export default function Turntable({ disc, discB, sheen, tracks, text: t }: Props) {
   const { ref: screenRef, scale } = useStageScale(W);
   const rootRef = useRef<HTMLDivElement>(null);
   const embedRef = useRef<HTMLDivElement>(null);
@@ -85,7 +86,7 @@ export default function Turntable({ disc, discB, sheen, tracks }: Props) {
     window.setTimeout(() => setFlipping(false), 750);
   };
 
-  const label = playing ? 'Parar' : 'Tocar';
+  const label = playing ? t.stop : t.play;
 
   return (
     <div className={`turntable${playing ? ' is-playing' : ''}${flipping ? ' is-flipping' : ''}`} ref={rootRef} data-theme="vi">
@@ -109,7 +110,7 @@ export default function Turntable({ disc, discB, sheen, tracks }: Props) {
           ))}
           <img className="abs" src="/img/turntable/record-shadow.svg" alt="" style={{ left: 346, top: 108, width: 556 }} aria-hidden="true" />
 
-          <button className="record" onClick={toggle} aria-label={`${label} o disco, lado ${side}`}>
+          <button className="record" onClick={toggle} aria-label={fmt(t.record, { action: label, side })}>
             <span className="record__spin">
               <img className="record__disc" src={side === 'A' ? disc : discB} alt="" />
               <img className="record__rim" src="/img/turntable/rim.svg" alt="" />
@@ -145,15 +146,15 @@ export default function Turntable({ disc, discB, sheen, tracks }: Props) {
           {/* Como no Figma: tocando, só aparece "Parar"; parado, dá para virar o disco */}
           {!playing && (
             <button className="btn btn--secondary" onClick={flip}>
-              {side === 'A' ? 'Virar o disco · Lado B' : 'Voltar ao lado A'}
+              {side === 'A' ? t.flipToB : t.flipToA}
             </button>
           )}
         </div>
       </div>
 
       <div className="turntable__now">
-        <p className="t-label-sm now__side">LADO {side}</p>
-        <p className="now__title">{track?.spotifyUri ? track.title : 'Música ainda não escolhida'}</p>
+        <p className="t-label-sm now__side">{t.side} {side}</p>
+        <p className="now__title">{track?.spotifyUri ? track.title : t.noTrack}</p>
         {track?.artist && <p className="now__artist">{track.artist}</p>}
       </div>
 
@@ -163,12 +164,12 @@ export default function Turntable({ disc, discB, sheen, tracks }: Props) {
           <p className="credits">
             {error
               ? error
-              : 'As músicas tocam pelo player oficial do Spotify. Direitos das faixas pertencem a seus autores e gravadoras. Sem login no Spotify, o player toca uma prévia de 30 segundos.'}
+              : t.credits}
           </p>
         </div>
       )}
       <p className="sr-only" aria-live="polite">
-        {playing ? `Tocando lado ${side}` : `Disco parado, lado ${side}`}
+        {playing ? fmt(t.playing, { side }) : fmt(t.stopped, { side })}
       </p>
     </div>
   );

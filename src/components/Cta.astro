@@ -2,6 +2,12 @@
 import { Image } from 'astro:assets';
 import ctaBg from '../assets/misc/cta-bg.png';
 import { LINKS } from '../lib/links';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang).cta;
 ---
 
 <section class="cta" data-theme="vi" aria-labelledby="cta-title">
@@ -9,9 +15,9 @@ import { LINKS } from '../lib/links';
   <div class="cta__scrim" aria-hidden="true"></div>
   <img class="cta__halo" src="/img/svg/halo-pink.svg" alt="" aria-hidden="true" />
   <div class="cta__content" data-reveal>
-    <h2 class="cta__title" id="cta-title">ASSISTA A ARCANE</h2>
-    <p class="t-lead">Dois mundos, uma faísca e nenhum caminho de volta.</p>
-    <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">Assistir na Netflix</a>
+    <h2 class="cta__title" id="cta-title">{d.title}</h2>
+    <p class="t-lead">{d.tagline}</p>
+    <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">{d.button}</a>
   </div>
 </section>
 

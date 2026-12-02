@@ -3,10 +3,13 @@
     "id": "jinx",
     "order": 1,
     "name": "Jinx",
-    "city": "Zaun",
-    "role": "Atiradora · Caos",
-    "bio": "Powder, a caçula de Vi, cresce nas ruas de Zaun. Depois de uma perda que muda tudo, nasce Jinx: caos, explosivos e uma dor que ninguém consegue calar.",
-    "act": "ATO I · 01 / 07",
+    "city": { "pt": "Zaun", "en": "Zaun", "es": "Zaun" },
+    "role": { "pt": "Atiradora · Caos", "en": "Gunner · Chaos", "es": "Tiradora · Caos" },
+    "bio": {
+      "pt": "Powder, a caçula de Vi, cresce nas ruas de Zaun. Depois de uma perda que muda tudo, nasce Jinx: caos, explosivos e uma dor que ninguém consegue calar.",
+      "en": "Powder, Vi's little sister, grows up on the streets of Zaun. After a loss that changes everything, Jinx is born: chaos, explosives and a pain no one can silence.",
+      "es": "Powder, la hermana pequeña de Vi, crece en las calles de Zaun. Tras una pérdida que lo cambia todo, nace Jinx: caos, explosivos y un dolor que nadie logra callar."
+    },
     "inCast": false,
     "champion": true
   },
@@ -14,10 +17,13 @@
     "id": "vi",
     "order": 2,
     "name": "Vi",
-    "city": "Zaun",
-    "role": "Lutadora · Irmã mais velha",
-    "bio": "Irmã mais velha de Powder, aprendeu a sobreviver com os punhos. Presa em Piltover, só pensa em reencontrar a irmã que deixou para trás.",
-    "act": "ATO I · 02 / 07",
+    "city": { "pt": "Zaun", "en": "Zaun", "es": "Zaun" },
+    "role": { "pt": "Lutadora · Irmã mais velha", "en": "Brawler · Big sister", "es": "Luchadora · Hermana mayor" },
+    "bio": {
+      "pt": "Irmã mais velha de Powder, aprendeu a sobreviver com os punhos. Presa em Piltover, só pensa em reencontrar a irmã que deixou para trás.",
+      "en": "Powder's older sister learned to survive with her fists. Locked up in Piltover, all she thinks about is finding the sister she left behind.",
+      "es": "Hermana mayor de Powder, aprendió a sobrevivir con los puños. Encerrada en Piltover, solo piensa en reencontrar a la hermana que dejó atrás."
+    },
     "inCast": false,
     "champion": true
   },
@@ -25,16 +31,23 @@
     "id": "caitlyn",
     "order": 3,
     "name": "Caitlyn",
-    "city": "Piltover",
-    "role": "Enforcer · Precisão",
-    "bio": "Enforcer de Piltover e filha da elite, ela desce ao subsolo para investigar o crime. Precisão, lei e uma curiosidade que não aceita fronteiras.",
-    "act": "ATO I · 03 / 07",
-    "tagline": "Justiça com mira certeira.",
-    "traits": [
-      "Precisa",
-      "Estrategista",
-      "Determinada"
-    ],
+    "city": { "pt": "Piltover", "en": "Piltover", "es": "Piltover" },
+    "role": { "pt": "Enforcer · Precisão", "en": "Enforcer · Precision", "es": "Agente · Precisión" },
+    "bio": {
+      "pt": "Enforcer de Piltover e filha da elite, ela desce ao subsolo para investigar o crime. Precisão, lei e uma curiosidade que não aceita fronteiras.",
+      "en": "A Piltover enforcer and daughter of the elite, she heads into the undercity to investigate crime. Precision, law and a curiosity that accepts no borders.",
+      "es": "Agente de Piltover e hija de la élite, baja a la ciudad subterránea para investigar el crimen. Precisión, ley y una curiosidad que no acepta fronteras."
+    },
+    "tagline": {
+      "pt": "Justiça com mira certeira.",
+      "en": "Justice with perfect aim.",
+      "es": "Justicia con puntería certera."
+    },
+    "traits": {
+      "pt": ["Precisa", "Estrategista", "Determinada"],
+      "en": ["Precise", "Strategic", "Determined"],
+      "es": ["Precisa", "Estratega", "Decidida"]
+    },
     "inCast": true,
     "champion": true
   },
@@ -42,16 +55,23 @@
     "id": "jayce",
     "order": 4,
     "name": "Jayce",
-    "city": "Piltover",
-    "role": "Inventor · Hextech",
-    "bio": "Inventor ambicioso que quer usar a hextech para mudar o mundo. Entre a ciência e a política, descobre o preço do progresso.",
-    "act": "ATO I · 04 / 07",
-    "tagline": "O futuro cabe numa invenção.",
-    "traits": [
-      "Inventor",
-      "Ambicioso",
-      "Idealista"
-    ],
+    "city": { "pt": "Piltover", "en": "Piltover", "es": "Piltover" },
+    "role": { "pt": "Inventor · Hextech", "en": "Inventor · Hextech", "es": "Inventor · Hextech" },
+    "bio": {
+      "pt": "Inventor ambicioso que quer usar a hextech para mudar o mundo. Entre a ciência e a política, descobre o preço do progresso.",
+      "en": "An ambitious inventor who wants to use hextech to change the world. Between science and politics, he learns the price of progress.",
+      "es": "Inventor ambicioso que quiere usar la hextech para cambiar el mundo. Entre la ciencia y la política, descubre el precio del progreso."
+    },
+    "tagline": {
+      "pt": "O futuro cabe numa invenção.",
+      "en": "The future fits in one invention.",
+      "es": "El futuro cabe en un invento."
+    },
+    "traits": {
+      "pt": ["Inventor", "Ambicioso", "Idealista"],
+      "en": ["Inventor", "Ambitious", "Idealist"],
+      "es": ["Inventor", "Ambicioso", "Idealista"]
+    },
     "inCast": true,
     "champion": true
   },
@@ -59,16 +79,23 @@
     "id": "viktor",
     "order": 5,
     "name": "Viktor",
-    "city": "Zaun e Piltover",
-    "role": "Cientista · Ciência para todos",
-    "bio": "Cientista de Zaun e assistente na Academia de Piltover. Sonha com uma ciência que sirva a todos e procura uma cura para si mesmo.",
-    "act": "ATO I · 05 / 07",
-    "tagline": "Uma cura para a cidade inteira.",
-    "traits": [
-      "Brilhante",
-      "Idealista",
-      "Frágil"
-    ],
+    "city": { "pt": "Zaun e Piltover", "en": "Zaun and Piltover", "es": "Zaun y Piltover" },
+    "role": { "pt": "Cientista · Ciência para todos", "en": "Scientist · Science for all", "es": "Científico · Ciencia para todos" },
+    "bio": {
+      "pt": "Cientista de Zaun e assistente na Academia de Piltover. Sonha com uma ciência que sirva a todos e procura uma cura para si mesmo.",
+      "en": "A scientist from Zaun and an assistant at the Piltover Academy. He dreams of science that serves everyone and searches for a cure for himself.",
+      "es": "Científico de Zaun y asistente en la Academia de Piltover. Sueña con una ciencia al servicio de todos y busca una cura para sí mismo."
+    },
+    "tagline": {
+      "pt": "Uma cura para a cidade inteira.",
+      "en": "A cure for the whole city.",
+      "es": "Una cura para toda la ciudad."
+    },
+    "traits": {
+      "pt": ["Brilhante", "Idealista", "Frágil"],
+      "en": ["Brilliant", "Idealist", "Fragile"],
+      "es": ["Brillante", "Idealista", "Frágil"]
+    },
     "inCast": true,
     "champion": true
   },
@@ -76,16 +103,23 @@
     "id": "silco",
     "order": 6,
     "name": "Silco",
-    "city": "Zaun",
-    "role": "Chefe do submundo · Shimmer",
-    "bio": "Domina o submundo de Zaun com uma promessa: uma cidade livre. Espalha o Shimmer pelas ruas, e seus métodos custam caro.",
-    "act": "ATO I · 06 / 07",
-    "tagline": "Zaun merece ser livre.",
-    "traits": [
-      "Calculista",
-      "Carismático",
-      "Obstinado"
-    ],
+    "city": { "pt": "Zaun", "en": "Zaun", "es": "Zaun" },
+    "role": { "pt": "Chefe do submundo · Shimmer", "en": "Underworld boss · Shimmer", "es": "Jefe del submundo · Shimmer" },
+    "bio": {
+      "pt": "Domina o submundo de Zaun com uma promessa: uma cidade livre. Espalha o Shimmer pelas ruas, e seus métodos custam caro.",
+      "en": "He rules Zaun's underworld with one promise: a free city. He spreads Shimmer through the streets, and his methods come at a high cost.",
+      "es": "Domina el submundo de Zaun con una promesa: una ciudad libre. Reparte el Shimmer por las calles, y sus métodos salen caros."
+    },
+    "tagline": {
+      "pt": "Zaun merece ser livre.",
+      "en": "Zaun deserves to be free.",
+      "es": "Zaun merece ser libre."
+    },
+    "traits": {
+      "pt": ["Calculista", "Carismático", "Obstinado"],
+      "en": ["Calculating", "Charismatic", "Relentless"],
+      "es": ["Calculador", "Carismático", "Obstinado"]
+    },
     "inCast": true,
     "champion": false
   },
@@ -93,16 +127,23 @@
     "id": "ekko",
     "order": 7,
     "name": "Ekko",
-    "city": "Zaun",
-    "role": "Inventor das ruas · Tempo",
-    "bio": "Inventor das ruas de Zaun e amigo de infância das irmãs. Brinca com o tempo e sonha em devolver a cidade ao seu povo.",
-    "act": "ATO I · 07 / 07",
-    "tagline": "O tempo é a melhor ferramenta.",
-    "traits": [
-      "Ágil",
-      "Inventivo",
-      "Leal"
-    ],
+    "city": { "pt": "Zaun", "en": "Zaun", "es": "Zaun" },
+    "role": { "pt": "Inventor das ruas · Tempo", "en": "Street inventor · Time", "es": "Inventor callejero · Tiempo" },
+    "bio": {
+      "pt": "Inventor das ruas de Zaun e amigo de infância das irmãs. Brinca com o tempo e sonha em devolver a cidade ao seu povo.",
+      "en": "A street inventor from Zaun and the sisters' childhood friend. He plays with time and dreams of giving the city back to its people.",
+      "es": "Inventor de las calles de Zaun y amigo de infancia de las hermanas. Juega con el tiempo y sueña con devolverle la ciudad a su gente."
+    },
+    "tagline": {
+      "pt": "O tempo é a melhor ferramenta.",
+      "en": "Time is the best tool.",
+      "es": "El tiempo es la mejor herramienta."
+    },
+    "traits": {
+      "pt": ["Ágil", "Inventivo", "Leal"],
+      "en": ["Agile", "Inventive", "Loyal"],
+      "es": ["Ágil", "Ingenioso", "Leal"]
+    },
     "inCast": true,
     "champion": true
   }

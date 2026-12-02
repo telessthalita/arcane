@@ -3,39 +3,51 @@
     "id": "piltover",
     "order": 1,
     "name": "Piltover",
-    "eyebrow": "A CIDADE DO PROGRESSO",
-    "description": "Torres de latão, arcos dourados e a promessa da hextech. Uma cidade que acredita que a ciência pode curar tudo, se alguém pagar por isso.",
-    "traits": [
-      "Hextech",
-      "Conselho",
-      "Academia"
-    ],
+    "eyebrow": { "pt": "A CIDADE DO PROGRESSO", "en": "THE CITY OF PROGRESS", "es": "LA CIUDAD DEL PROGRESO" },
+    "description": {
+      "pt": "Torres de latão, arcos dourados e a promessa da hextech. Uma cidade que acredita que a ciência pode curar tudo, se alguém pagar por isso.",
+      "en": "Brass towers, golden arches and the promise of hextech. A city that believes science can cure everything, as long as someone pays for it.",
+      "es": "Torres de latón, arcos dorados y la promesa de la hextech. Una ciudad que cree que la ciencia puede curarlo todo, si alguien lo paga."
+    },
+    "traits": {
+      "pt": ["Hextech", "Conselho", "Academia"],
+      "en": ["Hextech", "Council", "Academy"],
+      "es": ["Hextech", "Consejo", "Academia"]
+    },
     "color": "amber"
   },
   {
     "id": "zaun",
     "order": 2,
     "name": "Zaun",
-    "eyebrow": "A CIDADE DE BAIXO",
-    "description": "Sob as pontes de Piltover, só fumaça, canos e neon. Um povo que aprendeu a inventar com o que sobra e a cobrar caro pelo que perdeu.",
-    "traits": [
-      "Shimmer",
-      "Becos",
-      "Firelights"
-    ],
+    "eyebrow": { "pt": "A CIDADE DE BAIXO", "en": "THE CITY BELOW", "es": "LA CIUDAD DE ABAJO" },
+    "description": {
+      "pt": "Sob as pontes de Piltover, só fumaça, canos e neon. Um povo que aprendeu a inventar com o que sobra e a cobrar caro pelo que perdeu.",
+      "en": "Under Piltover's bridges, nothing but smoke, pipes and neon. A people who learned to invent with what's left and to make others pay for what they lost.",
+      "es": "Bajo los puentes de Piltover, solo humo, tuberías y neón. Un pueblo que aprendió a inventar con lo que sobra y a cobrar caro lo que perdió."
+    },
+    "traits": {
+      "pt": ["Shimmer", "Becos", "Firelights"],
+      "en": ["Shimmer", "Alleys", "Firelights"],
+      "es": ["Shimmer", "Callejones", "Firelights"]
+    },
     "color": "violet"
   },
   {
     "id": "noxus",
     "order": 3,
     "name": "Noxus",
-    "eyebrow": "O IMPÉRIO DA GUERRA",
-    "description": "Fortalezas de pedra negra e estandartes carmesim. Um império que mede o mundo em territórios e não aceita fronteiras.",
-    "traits": [
-      "Legião",
-      "Guerra",
-      "Império"
-    ],
+    "eyebrow": { "pt": "O IMPÉRIO DA GUERRA", "en": "THE EMPIRE OF WAR", "es": "EL IMPERIO DE LA GUERRA" },
+    "description": {
+      "pt": "Fortalezas de pedra negra e estandartes carmesim. Um império que mede o mundo em territórios e não aceita fronteiras.",
+      "en": "Black stone fortresses and crimson banners. An empire that measures the world in territories and accepts no borders.",
+      "es": "Fortalezas de piedra negra y estandartes carmesí. Un imperio que mide el mundo en territorios y no acepta fronteras."
+    },
+    "traits": {
+      "pt": ["Legião", "Guerra", "Império"],
+      "en": ["Legion", "War", "Empire"],
+      "es": ["Legión", "Guerra", "Imperio"]
+    },
     "color": "red"
   }
 ]

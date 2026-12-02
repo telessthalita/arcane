@@ -1,12 +1,17 @@
 ---
 // Fitas de "cena do crime" cruzadas, rolando em sentidos opostos (marquee só com CSS).
-const pink = ['JINX WAS HERE', 'PILTOVER', 'BOOM', 'ZAUN'];
-const lime = ['PÓLVORA', 'HEXTECH', 'SHIMMER', 'CAOS'];
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const d = t(Astro.props.lang);
+const { pink, lime } = d.tape;
 // Repete as palavras o bastante para cobrir telas largas; a segunda metade é cópia para o loop.
 const fill = (words: string[]) => Array.from({ length: 4 }, () => words).flat();
 ---
 
-<section class="tape" aria-label="Pólvora, hextech, shimmer, caos">
+<section class="tape" aria-label={d.tape.label}>
   <div class="band band--pink" aria-hidden="true">
     {
       [0, 1].map(() => (
