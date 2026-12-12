@@ -68,6 +68,34 @@
   perspective: 1200px;
 }
 .record:focus-visible { outline-offset: 8px; }
+/* Virar o disco (spec 003): duas faces num giro 3D de meia volta por virada.
+   lift → sobe um pouco durante o giro; flipper → gira no eixo vertical;
+   face B fica no verso, escondida até passar do meio. */
+.record__lift,
+.record__flipper,
+.record__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+}
+.record__lift { --flip-ms: 700ms; transform-style: preserve-3d; }
+.record__flipper {
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--turns, 0) * 180deg));
+  transition: transform var(--flip-ms) cubic-bezier(0.65, 0, 0.35, 1);
+}
+.record__face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.record__face--b { transform: rotateY(180deg); }
+.is-flipping .record__lift { animation: lift var(--flip-ms) cubic-bezier(0.45, 0, 0.55, 1); }
+@keyframes lift {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-18px) scale(1.05); }
+}
+
 .record__spin {
   position: absolute;
   inset: 0;
@@ -76,6 +104,8 @@
   animation: spin 2.7s linear infinite;
   animation-play-state: paused;
 }
+/* No verso, o giro é espelhado; inverter mantém o sentido horário na tela. */
+.record__face--b .record__spin { animation-direction: reverse; }
 .is-playing .record__spin { animation-play-state: running; }
 .record__disc {
   position: absolute;
@@ -103,16 +133,14 @@
   mix-blend-mode: soft-light;
   opacity: 0.9;
   pointer-events: none;
+  transition: opacity 0.2s ease;
 }
-/* Virar o disco (Flip 1 → Flip 2 do Figma): o disco fica de lado (18 px de largura)
-   e volta já mostrando o outro lado. A troca de imagem acontece no meio (350 ms). */
-.is-flipping .record { animation: flip 0.7s ease-in-out; }
+/* O brilho é plano: some enquanto o disco gira de lado e volta no fim. */
+.is-flipping .record__sheen { opacity: 0; }
+/* A sombra some um pouco enquanto o disco está no ar */
+.record-shadow { transition: opacity calc(var(--flip-ms, 700ms) / 2) ease; }
+.is-flipping .record-shadow { opacity: 0.45; }
 @keyframes spin { to { rotate: 360deg; } }
-@keyframes flip {
-  0% { scale: 1 1; }
-  50% { scale: 0.035 1; }
-  100% { scale: 1 1; }
-}
 
 /* Braço: o pivô fica no centro do quadrado de 956 px (ponto 1010, 200 do palco) */
 .arm {
@@ -413,4 +441,10 @@
   .noxus__scrim { display: none; }
   .noxus__content { position: relative; left: auto; top: auto; width: auto; padding: 32px 20px 0; }
   .noxus__forge { display: none; }
+}
+
+/* Movimento reduzido (spec 003, AC-03): o disco troca de lado na hora, sem giro nem salto. */
+@media (prefers-reduced-motion: reduce) {
+  .record__flipper { transition: none; }
+  .is-flipping .record__lift { animation: none; }
 }

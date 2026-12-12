@@ -24,6 +24,8 @@ type Props = {
 
 const W = 1440;
 const PLAYER_TIMEOUT_MS = 10_000;
+/** Duração do giro ao virar o disco; igual a --flip-ms no CSS. */
+const FLIP_MS = 700;
 const RIVETS = Array.from({ length: 28 }, (_, i) => {
   const a = (i / 28) * Math.PI * 2;
   return { left: 620 + Math.cos(a) * 262 - 4.5, top: 370 + Math.sin(a) * 262 - 4.5 };
@@ -46,6 +48,7 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [flipping, setFlipping] = useState(false);
+  const [turns, setTurns] = useState(0);
   const [error, setError] = useState(false);
 
   const track = tracks.find((x) => x.side === side) ?? tracks[0];
@@ -132,18 +135,21 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
     }
   };
 
+  // Giro 3D (spec 003): cada virada soma meia volta, sempre no mesmo sentido.
+  // A face visível sai da geometria; textos, cores e música trocam no meio do giro.
   const flip = () => {
     if (flipping) return;
     const next = side === 'A' ? 'B' : 'A';
     const nextTrack = tracks.find((x) => x.side === next);
     setFlipping(true);
+    setTurns((n) => n + 1);
     ctrlRef.current?.pause();
     setPlaying(false);
     window.setTimeout(() => {
       setSide(next);
       if (ctrlRef.current && nextTrack?.spotifyUri) ctrlRef.current.loadUri(nextTrack.spotifyUri);
-    }, 350);
-    window.setTimeout(() => setFlipping(false), 750);
+    }, FLIP_MS / 2);
+    window.setTimeout(() => setFlipping(false), FLIP_MS);
   };
 
   const playLabel = fmt(playing ? t.pauseSide : t.playSide, { side });
@@ -171,13 +177,25 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
             {RIVETS.map((r, i) => (
               <img key={i} className="abs" src="/img/turntable/rivet.svg" alt="" style={{ left: r.left, top: r.top, width: 9 }} aria-hidden="true" />
             ))}
-            <img className="abs" src="/img/turntable/record-shadow.svg" alt="" style={{ left: 346, top: 108, width: 556 }} aria-hidden="true" />
+            <img className="abs record-shadow" src="/img/turntable/record-shadow.svg" alt="" style={{ left: 346, top: 108, width: 556 }} aria-hidden="true" />
 
             {/* Clicar no disco também toca/pausa (Hit/Record do Figma) */}
             <button className="record" onClick={toggle} aria-label={playLabel} tabIndex={-1} disabled={playbackDisabled}>
-              <span className="record__spin">
-                <img className="record__disc" src={side === 'A' ? disc : discB} alt="" />
-                <img className="record__rim" src="/img/turntable/rim.svg" alt="" />
+              <span className="record__lift">
+                <span className="record__flipper" data-turns={turns} style={{ '--turns': turns } as React.CSSProperties}>
+                  <span className="record__face record__face--a">
+                    <span className="record__spin">
+                      <img className="record__disc" src={disc} alt="" />
+                      <img className="record__rim" src="/img/turntable/rim.svg" alt="" />
+                    </span>
+                  </span>
+                  <span className="record__face record__face--b">
+                    <span className="record__spin">
+                      <img className="record__disc" src={discB} alt="" />
+                      <img className="record__rim" src="/img/turntable/rim.svg" alt="" />
+                    </span>
+                  </span>
+                </span>
               </span>
               <img className="record__sheen" src={sheen} alt="" />
             </button>

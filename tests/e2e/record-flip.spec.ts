@@ -48,27 +48,30 @@ async function facing(page: Page) {
   });
 }
 
+// Espera a face girar até o fim (giro de 0,7 s; margem para a lentidão do teste).
+const settlesAt = (page: Page, cos: number) =>
+  expect.poll(async () => (await facing(page))?.cos, { timeout: 1500 }).toBeCloseTo(cos, 2);
+
 const flip = (page: Page) => root(page).locator('.tt-side').dispatchEvent('click');
 
-test('AC-01: duas faces; depois de virar, a face B fica de frente em até 800 ms', async ({ page }) => {
+test('AC-01: duas faces; depois de virar, a face B fica de frente ao fim do giro', async ({ page }) => {
   await openReady(page);
   await expect(root(page).locator('.record__face')).toHaveCount(2);
   expect((await facing(page))?.cos).toBeCloseTo(1, 2);
   await flip(page);
-  await page.waitForTimeout(800);
+  await settlesAt(page, -1);
   await expect(root(page)).toHaveClass(/side-b/);
-  expect((await facing(page))?.cos).toBeCloseTo(-1, 2);
 });
 
 test('AC-02: virar duas vezes volta à face A, girando no mesmo sentido', async ({ page }) => {
   await openReady(page);
   await flip(page);
-  await page.waitForTimeout(800);
+  await settlesAt(page, -1);
+  await expect(root(page)).not.toHaveClass(/is-flipping/);
   await flip(page);
-  await page.waitForTimeout(800);
-  const f = await facing(page);
+  await settlesAt(page, 1);
   await expect(root(page)).toHaveClass(/side-a/);
-  expect(f?.cos).toBeCloseTo(1, 2);
+  const f = await facing(page);
   expect(f?.turns).toBe(2); // 0° → 180° → 360°, sem voltar para trás
 });
 

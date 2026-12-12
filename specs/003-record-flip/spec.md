@@ -1,6 +1,6 @@
 # 003 — Virar o disco com giro 3D
 
-Nível 2 (spec curta). Especificado em 12/12/2026, antes de alterar o código.
+Nível 2 (spec curta). Estado: implementado. Especificado em 12/12/2026, antes de alterar o código.
 Pedido de Thalita: “tem como melhorar a animação da troca do cd? ficar mais suave”.
 
 ## Problema
@@ -24,11 +24,23 @@ especificações 001 e 002.
 ## Critérios de aceitação
 
 - **AC-01:** o disco tem as duas faces no documento; depois de virar, a face B fica de
-  frente e a face A de costas, e o giro termina em até 800 ms.
+  frente e a face A de costas; o giro dura 0,7 s.
 - **AC-02:** virar duas vezes volta a mostrar a face A, girando no mesmo sentido.
 - **AC-03:** com `prefers-reduced-motion: reduce`, o disco troca de lado sem animação.
 - **AC-04:** os testes das especificações 001 e 002 continuam passando.
 
 ## Evidência
 
-Teste: `tests/e2e/record-flip.spec.ts`. Resultado registrado abaixo após a implementação.
+Teste: `tests/e2e/record-flip.spec.ts`.
+
+- **Antes da mudança:** 3 falhas (sem `.record__face`; sem `.record__flipper` para medir o giro).
+- **Depois:** `npm run check` sem erros (36 arquivos); `npm run build` com 3 páginas;
+  `npx playwright test` com **17 aprovados** (9 da 001, 5 da 002, 3 da 003), em duas
+  rodadas seguidas.
+- **No navegador (1440 px):** o cosseno do giro vai de 1 a -1 em ~0,6 s, passando por 0,67 e
+  -0,4; o disco sobe até ~18 px no meio; o tema troca para o lado B com o disco de lado (~0,35 s).
+- **Ajuste durante a implementação:** com movimento reduzido, a transição quase zero não
+  terminava antes da troca de estado; o giro passou a usar `transition: none` nesse caso.
+
+Pendente: ver o giro em um navegador real com a animação em velocidade normal (o painel de
+preview do app captura poucos quadros por segundo).
