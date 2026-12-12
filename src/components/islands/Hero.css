@@ -1,0 +1,294 @@
+/* Hero: coordenadas do Figma (1600 x 960) convertidas para % para escalar com a tela. */
+.hero {
+  position: relative;
+  min-height: max(100svh, 760px);
+  max-height: 1080px;
+  overflow: hidden;
+  background: var(--theme-surface-deep);
+  color: var(--color-text-primary);
+  isolation: isolate;
+  transition: background-color 0.6s ease;
+}
+
+.hero__bg,
+.hero__art,
+.hero__cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  max-width: none;
+  opacity: 0.9;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.smoke--1 { left: -28%; top: 12%; width: 100%; }
+.smoke--2 { left: 42%; top: -32%; width: 70%; animation-delay: -4s; }
+.smoke--3 { left: -20%; top: 50%; width: 56%; animation-delay: -8s; }
+.smoke--4 { left: 54%; top: 56%; width: 78%; animation-delay: -2s; }
+.smoke--5 { left: 26%; top: 0; width: 42%; animation-delay: -10s; }
+.smoke--6 { left: 48%; top: -10%; width: 50%; animation-delay: -6s; }
+.smoke--7 { left: -10%; top: 22%; width: 34%; animation-delay: -12s; }
+
+@keyframes drift {
+  to { translate: 2% -2%; scale: 1.04; }
+}
+
+.hero__smoke-tex {
+  position: absolute;
+  inset: 0;
+  background: var(--smoke) center / cover;
+  mix-blend-mode: screen;
+  opacity: 0.22;
+}
+.hero__smoke-tex::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--theme-accent);
+  mix-blend-mode: multiply;
+}
+.hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgb(5 6 15 / 0) 50%, rgb(5 6 15 / 0.9) 100%);
+}
+.hero__brick {
+  position: absolute;
+  inset: 0;
+  background: var(--brick) center / cover;
+  mix-blend-mode: overlay;
+  opacity: 0.12;
+}
+
+/* Arte do lado direito */
+.hero__art { color: var(--theme-accent); }
+.hero__halo { position: absolute; left: 52.5%; top: 10%; width: 45%; aspect-ratio: 1; opacity: 0.85; }
+.hero__whiplash { position: absolute; left: 89.5%; top: 20.8%; width: 10%; aspect-ratio: 160 / 560; }
+.doodle { position: absolute; width: 10%; aspect-ratio: 1; }
+.doodle--star { left: 50%; top: 8.3%; }
+.doodle--cross { left: 90%; top: 68.7%; }
+.doodle--zigzag { left: 86.3%; top: 7%; rotate: 8deg; }
+.doodle--spiral { left: 51.3%; top: 64.6%; }
+
+.hero__portrait {
+  position: absolute;
+  left: 55%;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 640 / 800;
+  max-height: 84%;
+}
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Conteúdo */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  width: min(760px, 52%);
+  padding: clamp(112px, 11.7vw, 160px) 0 0 var(--gutter);
+}
+.hero__act { color: var(--color-text-muted); }
+.hero__city { color: var(--theme-accent-soft); }
+.hero__name {
+  font: 900 clamp(72px, 10vw, 160px) / 1 var(--font-display);
+  text-transform: uppercase;
+}
+.hero__role { color: var(--theme-accent-soft); }
+.hero__bio { max-width: 560px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+
+/* Seleção */
+.hero__select {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: clamp(40px, 4vw, 64px) var(--gutter) 40px;
+}
+.hero__select-label { color: var(--color-text-secondary); }
+.hero__tiles {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 104px;
+  color: var(--color-text-muted);
+}
+.tile__frame {
+  position: relative;
+  display: block;
+  width: 104px;
+  height: 136px;
+  overflow: hidden;
+  border: 2px solid var(--color-border-default);
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-sm) var(--radius-sm);
+  background: var(--color-bg-raised);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.tile__frame img {
+  position: absolute;
+  left: -30.65%;
+  top: -3.06%;
+  width: 161.29%;
+  max-width: none;
+  height: 153.14%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity 0.25s, scale 0.35s;
+}
+.tile__name {
+  font: 700 12px/16px var(--font-body);
+  letter-spacing: 0.16em;
+  transition: color 0.25s;
+}
+.tile::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 120px;
+  height: 152px;
+  border: 1.5px solid var(--theme-accent);
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-md) var(--radius-md);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.tile:hover .tile__frame img { opacity: 0.85; scale: 1.04; }
+.tile:hover .tile__frame { border-color: var(--theme-accent); }
+.tile[aria-checked='true'] .tile__frame {
+  border: 3px solid var(--theme-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--theme-accent) 55%, transparent);
+}
+.tile[aria-checked='true'] .tile__frame img { opacity: 1; }
+.tile[aria-checked='true'] .tile__name { color: var(--theme-accent-soft); }
+.tile[aria-checked='true']::before { opacity: 0.6; }
+
+/* Transição Phase=Smoke do Figma: o banner vira parede de tijolo com um spray de fumaça
+   na cor do personagem; retrato e textos somem, os tiles continuam visíveis por cima. */
+.hero__cover {
+  z-index: 5;
+  background: var(--theme-surface-deep);
+  opacity: 0;
+}
+.hero__cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--brick) center / cover;
+  opacity: 0.55;
+}
+.hero__cover::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  top: 4%;
+  width: 84%;
+  height: 80%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 45% 50%, color-mix(in srgb, var(--theme-accent) 90%, white) 0%, transparent 60%),
+    radial-gradient(ellipse at 65% 40%, var(--theme-accent-secondary) 0%, transparent 55%);
+  filter: blur(46px);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  scale: 0.6;
+}
+.is-smoke .hero__cover {
+  opacity: 1;
+  transition: opacity 550ms ease-in;
+}
+.is-smoke .hero__cover::after {
+  scale: 1;
+  transition: scale 550ms ease-in;
+}
+.is-reveal .hero__cover {
+  opacity: 0;
+  transition: opacity 950ms ease-out;
+}
+.is-reveal .hero__cover::after {
+  scale: 1.25;
+  transition: scale 950ms ease-out;
+}
+/* Os tiles ficam acima da fumaça, como no Figma */
+.hero__select { z-index: 6; }
+.is-smoke .hero__content,
+.is-smoke .hero__portrait {
+  opacity: 0;
+  transition: opacity 550ms ease-in;
+}
+.is-reveal .hero__portrait img { animation: slide-in 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.is-reveal .hero__content > * { animation: fade-up 700ms ease-out both; }
+.is-reveal .hero__content > :nth-child(2) { animation-delay: 60ms; }
+.is-reveal .hero__content > :nth-child(3) { animation-delay: 120ms; }
+.is-reveal .hero__content > :nth-child(4) { animation-delay: 180ms; }
+.is-reveal .hero__content > :nth-child(5) { animation-delay: 240ms; }
+
+@keyframes slide-in {
+  from { opacity: 0; translate: 12% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; translate: 0 16px; }
+}
+
+/* Telas médias */
+@media (max-width: 1200px) {
+  .hero__portrait { left: 52%; width: 46%; }
+  .hero__content { width: 56%; }
+}
+
+/* Celular / tablet: retrato no topo, texto embaixo, tiles com rolagem lateral */
+@media (max-width: 900px) {
+  .hero { min-height: auto; max-height: none; }
+  .hero__art { position: relative; height: min(110vw, 560px); }
+  .hero__portrait { left: 50%; translate: -50% 0; width: min(80vw, 440px); max-height: none; }
+  .hero__halo { left: 50%; top: 8%; width: min(92vw, 520px); translate: -50% 0; }
+  .hero__whiplash { display: none; }
+  .doodle { width: 18vw; max-width: 110px; }
+  .doodle--star { left: 4%; top: 18%; }
+  .doodle--spiral { left: 6%; top: 70%; }
+  .doodle--zigzag { left: 78%; top: 14%; }
+  .doodle--cross { left: 78%; top: 66%; }
+  .hero__art::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--theme-surface-deep));
+  }
+  .hero__content { width: 100%; padding: 0 var(--gutter); margin-top: -48px; gap: var(--spacing-sm); }
+  .hero__name { font-size: clamp(64px, 18vw, 110px); }
+  .hero__actions .btn { flex: 1 1 200px; }
+  .hero__tiles {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10px 10px 6px;
+    margin-inline: -10px;
+    scrollbar-width: none;
+  }
+  .hero__tiles::-webkit-scrollbar { display: none; }
+  .tile { scroll-snap-align: start; }
+}
+
+@media (max-width: 900px) and (min-height: 0) {
+  .hero__art { margin-top: 72px; }
+}

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Burst/Star 2" opacity="0" filter="url(#filter0_d_0_538)">
+<path d="M8 0L8.86963 4.75449L12 1.0718L10.3759 5.62412L14.9282 4L11.2455 7.13037L16 8L11.2455 8.86963L14.9282 12L10.3759 10.3759L12 14.9282L8.86963 11.2455L8 16L7.13037 11.2455L4 14.9282L5.62412 10.3759L1.0718 12L4.75449 8.86963L0 8L4.75449 7.13037L1.0718 4L5.62412 5.62412L4 1.0718L7.13037 4.75449L8 0Z" fill="#2ED8FF"/>
+</g>
+<defs>
+<filter id="filter0_d_0_538" x="inf" y="inf" width="-inf" height="-inf" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.847059 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_538"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_538" result="shape"/>
+</filter>
+</defs>
+</svg>

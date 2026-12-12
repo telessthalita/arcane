@@ -1,0 +1,420 @@
+---
+import { Image } from 'astro:assets';
+import { getCharacters } from '../lib/content';
+import wordmark from '../assets/misc/wordmark.png';
+import brickImg from '../assets/tex/brick.jpg';
+import { bg } from '../lib/images';
+import { LINKS } from '../lib/links';
+import { t, LOCALE_LINKS, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  tracks: { side: 'A' | 'B'; title: string; artist: string; album: string }[];
+}
+const { lang, tracks } = Astro.props;
+const first = tracks.find((tr) => tr.side === 'A') ?? tracks[0];
+const f = t(lang).footer;
+const league = LOCALE_LINKS[lang].league;
+const characters = await getCharacters(lang);
+const brick = await bg(brickImg, 1600, 'jpeg');
+const drips = [
+  { left: '2%', h: 118 },
+  { left: '18%', h: 216 },
+  { left: '32.5%', h: 67 },
+  { left: '50%', h: 45 },
+  { left: '64.3%', h: 26 },
+  { left: '82.5%', h: 80 },
+  { left: '91.7%', h: 45 },
+];
+---
+
+<footer class="footer" data-theme="vi" style={`--brick:url(${brick})`}>
+  <div class="tape" aria-hidden="true">
+    <div class="run">
+      {
+        Array.from({ length: 12 }, () => (
+          <>
+            <span>JINX WAS HERE!</span>
+            <img src="/img/svg/star-sparkle-dark.svg" alt="" width="20" height="20" />
+          </>
+        ))
+      }
+    </div>
+  </div>
+  {drips.map((d) => <span class="drip" style={`left:${d.left};--h:${d.h}px`} aria-hidden="true" />)}
+  <img class="sparkle" src="/img/svg/star-sparkle-cyan.svg" alt="" style="left:93.7%;top:130px" aria-hidden="true" />
+  <img class="sparkle" src="/img/svg/star-sparkle-cyan.svg" alt="" style="left:3.7%;top:180px" aria-hidden="true" />
+
+  <div class="body wrap">
+    <div class="brand">
+      <button class="wordmark" type="button" aria-label={f.repaint} data-spray>
+        <Image src={wordmark} alt="Arcane" widths={[600, 1200]} sizes="(max-width: 700px) 90vw, 600px" />
+        <span class="nozzle" aria-hidden="true"></span>
+      </button>
+      <p class="t-lead tagline">{f.tagline}</p>
+    </div>
+
+    <hr />
+
+    <div class="columns">
+      <div class="about">
+        <p class="t-label head">{f.aboutHead}</p>
+        <p class="t-body muted">{f.about}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={LINKS.netflix} target="_blank" rel="noopener">{f.watchNetflix}</a>
+          <a class="btn btn--secondary" href={league} target="_blank" rel="noopener">{f.playLeague}</a>
+        </div>
+      </div>
+      <nav class="links" aria-label={f.nav}>
+        <div>
+          <p class="t-label head">{f.seriesHead}</p>
+          <ul>
+            <li><a href="#topo">{f.synopsis}</a></li>
+            <li><a href="#serie">{f.story}</a></li>
+            <li><a href="#mundos">{f.worlds}</a></li>
+            <li><a href="#jogo">{f.game}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">{f.charactersHead}</p>
+          <ul>
+            {characters.map((c) => <li><a href={`#personagem-${c.id}`}>{c.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">{f.episodesHead}</p>
+          <ul>
+            {f.acts.map((label, i) => <li><a href={`#ato-${i + 1}`}>{label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="t-label head">{f.watchHead}</p>
+          <ul>
+            <li><a href={LINKS.netflix} target="_blank" rel="noopener">Netflix</a></li>
+          </ul>
+          <p class="t-label head head--gap">{f.playHead}</p>
+          <ul>
+            <li><a href={league} target="_blank" rel="noopener">League of Legends</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <hr />
+
+    {/* Créditos musicais: mostram o lado que está no toca-discos (o toca-discos avisa por evento) */}
+    <div
+      class="music"
+      data-music
+      data-tracks={JSON.stringify(tracks.map(({ side, title, artist, album }) => ({ side, title, artist, album })))}
+      aria-live="polite"
+    >
+      <span class="music__head">{f.musicHead}</span>
+      <span class="music__side">{f.sideLabel} <span data-m="side">{first.side}</span></span>
+      <span class="music__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music__dot" aria-hidden="true">·</span>
+      <span class="music__title" data-m="title">{first.title}</span>
+      <span class="music__dot" aria-hidden="true">—</span>
+      <span class="music__artist" data-m="artist">{first.artist}</span>
+      <span class="music__dot" aria-hidden="true">·</span>
+      <span class="music__album" data-m="album">{first.album}</span>
+    </div>
+
+    <div class="bottom">
+      <p class="legal">{f.legal}</p>
+      <p class="credit">
+        {f.madeBy}
+        <a
+          class="sig"
+          href="https://portfoliobiatriz.beatrizvieiradesigner.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={f.biatriz}
+        >
+          <img src="/img/svg/logo-biatriz.svg" alt="" width="100" height="24" />
+        </a>
+        {f.and}
+        <a
+          class="sig sig--tt"
+          href="https://telessthalita.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={f.thalita}
+        >
+          <img src="/img/svg/tt.svg" alt="" width="24" height="24" />
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // O grafite "ARCANE" é pintado da esquerda para a direita quando o rodapé aparece.
+  // Clicar repinta. Com movimento reduzido, mostra pronto.
+  const btn = document.querySelector<HTMLElement>('[data-spray]');
+  if (btn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const paint = () => {
+      btn.classList.remove('is-painting');
+      void btn.offsetWidth; // reinicia a animação
+      btn.classList.add('is-painting');
+    };
+    btn.classList.add('is-hidden');
+    new IntersectionObserver(
+      ([e], io) => {
+        if (!e.isIntersecting) return;
+        btn.classList.remove('is-hidden');
+        paint();
+        io.disconnect();
+      },
+      { threshold: 0.5 },
+    ).observe(btn);
+    btn.addEventListener('click', paint);
+  }
+
+  // Créditos musicais: o toca-discos dispara "arcane:track" com o lado e se está tocando.
+  const music = document.querySelector<HTMLElement>('[data-music]');
+  if (music) {
+    type T = { side: 'A' | 'B'; title: string; artist: string; album: string };
+    const tracks: T[] = JSON.parse(music.dataset.tracks ?? '[]');
+    const set = (key: keyof T, value: string) => {
+      const el = music.querySelector(`[data-m="${key}"]`);
+      if (el) el.textContent = value;
+    };
+    window.addEventListener('arcane:track', (e) => {
+      const { side, playing } = (e as CustomEvent<{ side: 'A' | 'B'; playing: boolean }>).detail;
+      const tr = tracks.find((x) => x.side === side);
+      if (tr) (['side', 'title', 'artist', 'album'] as const).forEach((k) => set(k, tr[k]));
+      music.classList.toggle('is-playing', playing);
+    });
+  }
+</script>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-ink-950);
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--brick) center / cover;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .tape {
+    position: relative;
+    display: flex;
+    height: 56px;
+    overflow: hidden;
+    background: var(--color-lime-500);
+    box-shadow: 0 0 16px var(--color-lime-500);
+  }
+  .run {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-lg);
+    animation: marquee 40s linear infinite;
+  }
+  .run span {
+    font: 400 clamp(24px, 2vw, 32px) / 1.25 var(--font-graffiti);
+    color: var(--color-ink-950);
+    white-space: nowrap;
+  }
+  @keyframes marquee { to { translate: -50% 0; } }
+  .drip {
+    position: absolute;
+    top: 48px;
+    width: 8px;
+    height: var(--h);
+    border-radius: 4px;
+    background: var(--color-lime-500);
+    box-shadow: 0 0 10px var(--color-lime-500);
+    transform-origin: top;
+    animation: drip 3s ease-in both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+  @keyframes drip { from { scale: 1 0.1; } }
+  .sparkle { position: absolute; width: 64px; max-width: none; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: 0.4; scale: 0.8; } }
+
+  .body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl);
+    padding-block: var(--spacing-3xl);
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding-top: 80px;
+  }
+  .wordmark {
+    position: relative;
+    width: min(600px, 90vw);
+    aspect-ratio: 2 / 1;
+  }
+  .wordmark :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .wordmark.is-hidden :global(img) { clip-path: inset(0 100% 0 0); }
+
+  /* Wordmark/Spray do Figma: 6 letras, cada uma com 100 ms de espera + 400 ms ease-out,
+     com o brilho do bico do spray andando na frente da tinta. */
+  /* Wordmark/Spray atualizado no Figma: 13 quadros, ~0,16 s cada (≈ 2,1 s no total) */
+  .wordmark.is-painting :global(img) { animation: spray 2.1s steps(12, end) both; }
+  .nozzle {
+    position: absolute;
+    top: 30%;
+    left: 6%;
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 12%, var(--color-pink-300) 30%, rgb(255 77 166 / 0) 70%);
+    filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .wordmark.is-painting .nozzle { animation: nozzle 2.1s steps(12, end) both; }
+
+  @keyframes spray {
+    from { clip-path: inset(0 94% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes nozzle {
+    0% { left: 6%; opacity: 1; }
+    95% { left: 96%; opacity: 1; }
+    100% { left: 96%; opacity: 0; }
+  }
+
+  /* Créditos musicais (Music Credits do Figma) */
+  .music {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font: 400 14px/24px var(--font-body);
+    color: var(--color-text-muted);
+  }
+  .music__head,
+  .music__side {
+    font: 700 12px/16px var(--font-body);
+    letter-spacing: 0.16em;
+  }
+  .music__side { color: var(--color-brand-brass); }
+  .music__title { color: var(--color-text-primary); }
+  .music__artist { color: var(--color-text-secondary); }
+  /* Equalizador: só aparece enquanto o disco toca */
+  .music__eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+  .music.is-playing .music__eq { display: inline-flex; }
+  .music__eq i {
+    width: 3px;
+    height: 100%;
+    background: var(--color-brand-brass);
+    transform-origin: bottom;
+    animation: eq 0.9s ease-in-out infinite;
+  }
+  .music__eq i:nth-child(2) { animation-delay: -0.3s; }
+  .music__eq i:nth-child(3) { animation-delay: -0.6s; }
+  .music__eq i:nth-child(4) { animation-delay: -0.15s; }
+  @keyframes eq {
+    0%, 100% { scale: 1 0.3; }
+    50% { scale: 1 1; }
+  }
+  .tagline { color: var(--color-brand-brass-soft); }
+  hr {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    border: 0;
+    background: var(--color-border-default);
+  }
+  .columns {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-2xl);
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: 440px;
+  }
+  .head { color: var(--color-lime-500); }
+  .head--gap { margin-top: var(--spacing-sm); }
+  .muted { color: var(--color-text-muted); }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  .actions .btn { min-width: 305px; }
+  .links {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-xl);
+    width: min(865px, 60%);
+  }
+  .links > div { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+  .links ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .links a { color: var(--color-text-secondary); transition: color 0.2s; }
+  .links a:hover { color: var(--color-lime-500); }
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+  }
+  .legal { max-width: 760px; font: 400 14px/24px var(--font-body); color: var(--color-text-muted); }
+  .credit {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font: 400 14px/24px var(--font-body);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .sig {
+    display: block;
+    border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .sig img { border-radius: 6px; }
+  .sig:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgb(255 77 166 / 0.55);
+  }
+
+  @media (max-width: 1100px) {
+    .columns { flex-direction: column; }
+    .links { width: 100%; }
+  }
+  @media (max-width: 720px) {
+    /* Footer Breakpoint=Mobile do Figma: colunas em coluna única, links com linha de 44 px */
+    .links { display: flex; flex-direction: column; gap: var(--spacing-lg); }
+    .links ul { gap: 0; }
+    .links a { display: flex; align-items: center; min-height: 44px; }
+    .actions, .actions .btn { width: 100%; min-width: 0; }
+    .bottom { flex-direction: column; align-items: flex-start; }
+    .brand { padding-top: 120px; }
+  }
+</style>

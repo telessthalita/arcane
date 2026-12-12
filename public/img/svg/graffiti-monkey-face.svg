@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="160" height="172.5" viewBox="0 0 160 172.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Graffiti/Monkey Face">
+<g id="Stroke/Path" filter="url(#filter0_dd_0_543)">
+<path d="M40 78.5004C20 68.5004 18 96.5004 38 96.5004M120 78.5004C140 68.5004 142 96.5004 122 96.5004M52 48.5004L46 20.5004M72 42.5004L70 16.5004M92 42.5004L96 16.5004M110 50.5004L122 24.5004M54 82.5004L72 100.5M72 82.5004L54 100.5M88 82.5004L106 100.5M106 82.5004L88 100.5M60 120.5V132.5M80 120.5V132.5M100 120.5V132.5M40 72.5004C40 42.5004 120 42.5004 120 72.5004L124 112.5C124 136.5 36 136.5 36 112.5L40 72.5004ZM44 120.5H116V130.5H44V120.5Z" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#2ED8FF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_0_543" x="7.46214" y="0" width="145.076" height="149" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.847059 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_543"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="2"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.180392 0 0 0 0 0.847059 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_543" result="effect2_dropShadow_0_543"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_0_543" result="shape"/>
+</filter>
+</defs>
+</svg>
