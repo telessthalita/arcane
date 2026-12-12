@@ -1,3 +1,12 @@
+## Spec-driven workflow
+
+Read `docs/sdd/README.md` and the relevant `specs/NNN-name/spec.md` before changing
+product behavior. Record requirements and acceptance criteria before implementation;
+keep `plan.md`, `tasks.md`, and `validation.md` aligned with the change. Map tests to
+acceptance criteria and report actual evidence and pending checks. Update the spec
+before implementing requirement changes. The baseline is retrospective documentation,
+not proof that the original site followed SDD. Preserve existing design and credits.
+
 ## Development
 
 When starting the dev server, use background mode:

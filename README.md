@@ -3,6 +3,15 @@
 Landing page de fã de Arcane feita a partir do Figma "sem nome" (frame `Screen/Home/Desktop`).
 Projeto de portfólio, sem fins comerciais e sem vínculo com Riot Games, Fortiche ou Netflix.
 
+## Evolução com SDD
+
+A partir desta etapa, novas mudanças seguem um fluxo de especificação, plano,
+tarefas e validação. O site existente foi documentado como base de migração;
+isso não significa que tenha sido originalmente desenvolvido com SDD.
+
+Comece pelo [guia prático](docs/sdd/README.md) e pela
+[primeira especificação: seleção de personagens](specs/001-character-selection/spec.md).
+
 ## Rodar
 
 ```sh
