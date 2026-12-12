@@ -4,6 +4,9 @@ Landing page de fã de Arcane construída a partir do layout de Beatriz Vieira (
 com desenvolvimento assistido por agentes de IA conectados ao Figma via MCP.
 Projeto de portfólio, sem fins comerciais e sem vínculo com Riot Games, Fortiche ou Netflix.
 
+**🌐 Site publicado: [arcane-q9qb.onrender.com](https://arcane-q9qb.onrender.com)**
+(também em [inglês](https://arcane-q9qb.onrender.com/en/) e [espanhol](https://arcane-q9qb.onrender.com/es/))
+
 ## Do Figma ao código: agentes de IA e MCP
 
 O layout da Bia no Figma é a fonte da verdade do projeto. O código não foi “redesenhado”
