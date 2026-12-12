@@ -33,7 +33,9 @@ const site = Astro.site ?? new URL('https://arcane-q9qb.onrender.com');
     {/* Avisa os buscadores que existem as três versões da página */}
     {LANGS.map((l) => <link rel="alternate" hreflang={LANG_META[l].htmlLang} href={new URL(LANG_META[l].path, site)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Marca que o JS está ativo: só assim os elementos começam escondidos para a animação de entrada -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
