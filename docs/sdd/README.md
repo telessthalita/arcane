@@ -7,12 +7,12 @@ retrospectiva não é evidência de que ele nasceu com SDD.
 ## Comece aqui (10 minutos)
 
 1. Leia a [base existente](baseline.md): ela registra observações, não novas promessas.
-2. Leia a [primeira especificação](../../specs/001-character-selection/spec.md).
-   Antes de ver o código, imagine: “Jinx → Vi → Caitlyn rapidamente; quem deve aparecer?”.
-3. Compare sua resposta com os critérios AC-01 a AC-08.
-4. Leia o [plano](../../specs/001-character-selection/plan.md) e as
-   [tarefas](../../specs/001-character-selection/tasks.md).
-5. Confira as evidências na [validação](../../specs/001-character-selection/validation.md)
+2. Leia a [primeira especificação](../../specs/001-spotify-feedback/spec.md).
+   Antes de ver o código, imagine: “Se o Spotify não responder, o que a pessoa deve ver?”.
+3. Compare sua resposta com os critérios AC-01 a AC-07.
+4. Leia o [plano](../../specs/001-spotify-feedback/plan.md) e as
+   [tarefas](../../specs/001-spotify-feedback/tasks.md).
+5. Confira as evidências na [validação](../../specs/001-spotify-feedback/validation.md)
    e repita os passos manuais no navegador.
 
 ## O ciclo para cada próxima mudança
@@ -54,6 +54,6 @@ sem alegar que o toolkit foi instalado.
 
 ## Primeiro exercício para Thalita
 
-Depois de conferir a primeira entrega, escreva três critérios para uma próxima
-melhoria do toca-discos: carregamento, falha do Spotify e recuperação. Ainda não
-implemente. Use “Dado / Quando / Então” e compare com o comportamento atual.
+Leia AC-01 a AC-03 antes do plano técnico. Imagine a página sem conexão com o
+Spotify: que mensagem você esperaria e o que faria depois? Compare com a
+especificação. Ao testar, confira se a alternativa de abrir a faixa ajuda.

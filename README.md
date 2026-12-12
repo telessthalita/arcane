@@ -10,7 +10,7 @@ tarefas e validação. O site existente foi documentado como base de migração;
 isso não significa que tenha sido originalmente desenvolvido com SDD.
 
 Comece pelo [guia prático](docs/sdd/README.md) e pela
-[primeira especificação: seleção de personagens](specs/001-character-selection/spec.md).
+[primeira especificação: falha no Spotify](specs/001-spotify-feedback/spec.md).
 
 ## Rodar
 
@@ -20,6 +20,25 @@ npm run dev      # http://localhost:4321
 npm run build    # gera a pasta dist/
 npx astro check  # checagem de tipos
 ```
+
+## Validar uma mudança
+
+```sh
+npm ci
+npx playwright install chromium   # necessário na primeira execução dos testes
+npm run check
+npm run build
+npm run test:e2e
+```
+
+Os testes iniciam e encerram um servidor de preview na porta 4322 e verificam o
+build atual. Execute novamente o build após alterar o código. Em Linux, se faltarem
+bibliotecas do navegador, use `npx playwright install --with-deps chromium`.
+Para usar um Chromium já instalado, configure a variável opcional
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do executável.
+
+Os cenários de `tests/e2e/spotify-feedback.spec.ts` referenciam os critérios
+da [especificação 001](specs/001-spotify-feedback/spec.md).
 
 ## Arquitetura
 

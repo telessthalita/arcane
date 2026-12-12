@@ -30,12 +30,12 @@ O arquivo original do Figma não foi revisado nesta adoção de SDD.
 ## Problemas e limites observados
 
 - No Hero, `busy.current` descarta seleções durante a transição, enquanto o
-  manipulador de teclado pode mover o foco. A hipótese é reproduzida no primeiro ciclo.
+  manipulador de teclado pode mover o foco. Esse ponto fica no backlog.
 - O efeito de hash depende de `select`, que muda com o índice; o hash antigo pode
   reaplicar uma escolha após uma interação manual.
 - Os temporizadores da troca de personagem não têm limpeza ao desmontar o Hero.
 - O carregador do Spotify trata erro do script, mas não define timeout de carregamento.
-  Essa melhoria fica fora do primeiro ciclo.
+  Essa melhoria foi escolhida por Thalita para o primeiro ciclo.
 - O projeto original não trazia suíte de testes automatizados.
 
 Não transformar esses pontos em requisitos retroativos. Mudanças entram em
