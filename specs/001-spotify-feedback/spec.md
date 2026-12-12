@@ -1,6 +1,7 @@
 # 001 — Feedback quando o Spotify não carregar
 
-Estado: especificado em 12/12/2026, antes de alterar o toca-discos.
+Estado: implementado; testes automatizados aprovados, revisão humana pendente.
+Especificado em 12/12/2026, antes de alterar o toca-discos.
 Escolha de Thalita: mostrar claramente quando o Spotify não conseguir carregar.
 
 ## Problema e objetivo

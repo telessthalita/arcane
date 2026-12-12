@@ -133,6 +133,8 @@ const pt = {
     side: 'LADO',
     record: '{action} o disco, lado {side}',
     noTrack: 'Música ainda não escolhida',
+    playerUnavailable: 'Não foi possível carregar o player do Spotify. Você pode ouvir a faixa diretamente no Spotify.',
+    openSpotify: 'Abrir no Spotify',
     credits:
       'As músicas tocam pelo player oficial do Spotify. Direitos das faixas pertencem a seus autores e gravadoras. Sem login no Spotify, o player toca uma prévia de 30 segundos.',
     playing: 'Tocando lado {side}',
@@ -314,6 +316,8 @@ const en: Dict = {
     side: 'SIDE',
     record: '{action} the record, side {side}',
     noTrack: 'No song picked yet',
+    playerUnavailable: 'The Spotify player could not load. You can listen to the track directly on Spotify.',
+    openSpotify: 'Open in Spotify',
     credits:
       'Songs play through the official Spotify player. Track rights belong to their authors and labels. Without a Spotify login, the player plays a 30-second preview.',
     playing: 'Playing side {side}',
@@ -493,6 +497,8 @@ const es: Dict = {
     side: 'LADO',
     record: '{action} el disco, lado {side}',
     noTrack: 'Canción aún no elegida',
+    playerUnavailable: 'No se pudo cargar el reproductor de Spotify. Puedes escuchar la canción directamente en Spotify.',
+    openSpotify: 'Abrir en Spotify',
     credits:
       'Las canciones suenan con el reproductor oficial de Spotify. Los derechos de las pistas pertenecen a sus autores y discográficas. Sin iniciar sesión en Spotify, el reproductor toca un adelanto de 30 segundos.',
     playing: 'Sonando el lado {side}',

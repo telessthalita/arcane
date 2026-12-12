@@ -23,6 +23,7 @@ type Props = {
 };
 
 const W = 1440;
+const PLAYER_TIMEOUT_MS = 10_000;
 const RIVETS = Array.from({ length: 28 }, (_, i) => {
   const a = (i / 28) * Math.PI * 2;
   return { left: 620 + Math.cos(a) * 262 - 4.5, top: 370 + Math.sin(a) * 262 - 4.5 };
@@ -45,39 +46,76 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [flipping, setFlipping] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(false);
 
   const track = tracks.find((x) => x.side === side) ?? tracks[0];
   const hasMusic = tracks.some((x) => x.spotifyUri);
   const sideHasMusic = Boolean(track?.spotifyUri);
+  const playbackDisabled = sideHasMusic && (!ready || error);
+  const spotifyUrl = sideHasMusic
+    ? `https://open.spotify.com/track/${track.spotifyUri.split(':')[2]}`
+    : null;
 
   // Carrega o embed do Spotify só quando a seção chega perto da tela (desempenho e privacidade)
   useEffect(() => {
     if (!hasMusic || !rootRef.current) return;
+    let disposed = false;
+    let failed = false;
+    let controller: SpotifyController | null = null;
+    let watchdog: number | undefined;
+    const fail = () => {
+      if (disposed || failed) return;
+      failed = true;
+      window.clearTimeout(watchdog);
+      setReady(false);
+      setPlaying(false);
+      setError(true);
+      controller?.destroy();
+      controller = null;
+      ctrlRef.current = null;
+    };
     const firstUri = tracks.find((x) => x.spotifyUri)!.spotifyUri;
     const io = new IntersectionObserver(
       async ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
+        setReady(false);
+        setError(false);
+        watchdog = window.setTimeout(fail, PLAYER_TIMEOUT_MS);
         try {
           const api = await loadSpotifyApi();
-          if (!embedRef.current) return;
+          if (disposed || failed || !embedRef.current) return;
           api.createController(embedRef.current, { uri: firstUri, width: '100%', height: 80 }, (ctrl) => {
+            if (disposed || failed) {
+              ctrl.destroy();
+              return;
+            }
+            controller = ctrl;
             ctrlRef.current = ctrl;
-            ctrl.addListener('ready', () => setReady(true));
-            ctrl.addListener('playback_update', (e) => setPlaying(!e.data.isPaused));
+            ctrl.addListener('ready', () => {
+              if (disposed || failed) return;
+              window.clearTimeout(watchdog);
+              setReady(true);
+            });
+            ctrl.addListener('playback_update', (e) => {
+              if (!disposed && !failed) setPlaying(!e.data.isPaused);
+            });
           });
-        } catch (err) {
-          setError((err as Error).message);
+        } catch {
+          fail();
         }
       },
       { rootMargin: '400px' },
     );
     io.observe(rootRef.current);
-    return () => io.disconnect();
+    return () => {
+      disposed = true;
+      window.clearTimeout(watchdog);
+      io.disconnect();
+      controller?.destroy();
+      ctrlRef.current = null;
+    };
   }, [hasMusic, tracks]);
-
-  useEffect(() => () => ctrlRef.current?.destroy(), []);
 
   // Conta para o rodapé qual lado está no prato e se está tocando (créditos musicais)
   useEffect(() => {
@@ -86,10 +124,10 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
 
   const toggle = () => {
     const ctrl = ctrlRef.current;
-    if (ctrl && sideHasMusic) {
-      ctrl.togglePlay();
+    if (sideHasMusic) {
+      if (!playbackDisabled && ctrl) ctrl.togglePlay();
     } else {
-      // Sem música (ou embed ainda carregando): o disco gira só no visual
+      // Somente um lado sem faixa configurada pode girar apenas no visual.
       setPlaying((p) => !p);
     }
   };
@@ -136,7 +174,7 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
             <img className="abs" src="/img/turntable/record-shadow.svg" alt="" style={{ left: 346, top: 108, width: 556 }} aria-hidden="true" />
 
             {/* Clicar no disco também toca/pausa (Hit/Record do Figma) */}
-            <button className="record" onClick={toggle} aria-label={playLabel} tabIndex={-1}>
+            <button className="record" onClick={toggle} aria-label={playLabel} tabIndex={-1} disabled={playbackDisabled}>
               <span className="record__spin">
                 <img className="record__disc" src={side === 'A' ? disc : discB} alt="" />
                 <img className="record__rim" src="/img/turntable/rim.svg" alt="" />
@@ -165,7 +203,7 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
               className="tt-play"
               onClick={toggle}
               aria-pressed={playing}
-              disabled={hasMusic && sideHasMusic && !ready && !error}
+              disabled={playbackDisabled}
             >
               <span className="tt-play__glow" aria-hidden="true" />
               <span className="tt-play__bezel" aria-hidden="true" />
@@ -237,7 +275,13 @@ export default function Turntable({ disc, discB, sheen, tracks, noxus, text: t }
       {hasMusic && (
         <div className="turntable__embed">
           <div ref={embedRef} />
-          <p className="credits">{error ? error : t.credits}</p>
+          {error && (
+            <div className="turntable__error" role="status">
+              <p>{t.playerUnavailable}</p>
+              {spotifyUrl && <a href={spotifyUrl} target="_blank" rel="noopener noreferrer">{t.openSpotify}</a>}
+            </div>
+          )}
+          <p className="credits">{t.credits}</p>
         </div>
       )}
       <p className="sr-only" aria-live="polite">
